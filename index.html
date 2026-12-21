@@ -196,7 +196,7 @@ document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="t
 document.getElementById('eq').innerHTML=Array.from({length:24},(_,i)=>`<i style="animation-delay:${(-(i*0.137)%1.1).toFixed(2)}s;animation-duration:${(0.7+((i*7)%5)*0.12).toFixed(2)}s"></i>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
-const PARK=-30,EDGE=-14,END=2;let dropT,playing=false;
+const PARK=-30,EDGE=-14;let dropT,playing=false;
 const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
 const showPop=on=>{pop.classList.toggle('on',on);on?pop.removeAttribute('aria-hidden'):pop.setAttribute('aria-hidden','true');pop.inert=!on};
 function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
@@ -204,9 +204,8 @@ hit.addEventListener('click',()=>{
  if(playing){stop();return}
  playing=true;hit.setAttribute('aria-pressed','true');hit.textContent='Now playing: Enough · Pause';
  arm.classList.remove('track');setArm(EDGE,1.025);
- dropT=setTimeout(()=>{setArm(EDGE,1);dropT=setTimeout(()=>{arm.classList.add('track');song.currentTime=0;song.play().catch(()=>{});showPop(true)},350)},1650);
+ dropT=setTimeout(()=>{setArm(EDGE,1);dropT=setTimeout(()=>{song.currentTime=0;song.play().catch(()=>{});showPop(true)},350)},1650);
 });
-song.addEventListener('timeupdate',()=>{if(!playing||!song.duration)return;setArm(EDGE+(END-EDGE)*(song.currentTime/song.duration),1)});
 song.addEventListener('ended',stop);
 
 const iv=document.getElementById('info'),reach=document.getElementById('reach');
