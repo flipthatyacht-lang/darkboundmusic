@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darkbound Music</title>
+<meta name="claude:search" content="The landing page for Darkbound Music and DJ Darkbound, a platinum producer and A&R. A black page that opens on the ornate gold and silver Darkbound Music logo, with a scrolling ticker of linked Billboard, Spotify and Apple Music news, a moving equalizer and one button to email about hits. Similar to a record label or music producer splash page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f2ead9;--mute:#b8ad98;--gold:#e7b53a;--gold2:#ffd772;--silver:#cfd3d8;--blue:#2f55ff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#000}
+body{margin:0;color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.pop{text-align:left;position:fixed;right:clamp(12px,3vw,40px);top:clamp(12px,4vh,40px);transform:translateX(130%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .4s;z-index:15;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;background:#0c0904;border:1.5px solid var(--gold);box-shadow:0 0 40px rgba(231,181,58,.3);text-decoration:none;color:#fff;max-width:92vw}
+.pop.on{transform:none;opacity:1}
+.pop .cv{width:96px;height:96px;align-self:flex-start;border-radius:10px;flex:none;background:linear-gradient(135deg,#2a1f08,#e7b53a);display:grid;place-items:center;font:800 14px Cinzel,serif;color:#1a1206;overflow:hidden}
+.pop .cv img{width:100%;height:100%;object-fit:cover}
+.pop b{display:block;font:800 18px Cinzel,serif;color:var(--gold2)}
+.pop small{display:block;color:var(--mute);font-size:15px}
+.pop .bio{display:block;font-style:normal;font-size:14px;line-height:1.4;color:#e9e2d0;margin:4px 0 2px;max-width:34ch}
+.pop cite{font-style:italic}
+.pop .cred{display:block;font-style:normal;font-size:13px;color:var(--gold2);letter-spacing:.02em}
+.pop .sp{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1ed760;font-size:15px;text-decoration:none}
+.credits{margin-top:4px}
+.credits summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--gold2)}
+.credits summary:focus-visible,.pop .sp:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.credits dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.35;max-height:40vh;overflow:auto}
+.credits dt{color:var(--mute)}.credits dd{margin:0;color:#e9e2d0}
+.pop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 12px 20px;background:radial-gradient(ellipse at 50% 45%,#1d1508 0%,#000 62%)}
+.disc{position:relative;width:min(92vw,76vh,820px);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,#000 0 47%,transparent 48%);border-radius:50%;filter:drop-shadow(0 0 48px rgba(231,181,58,.28))}
+.disc img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.rec{transform-origin:50.1% 40.1%;animation:spinup 2.4s ease-in .3s both,spin 1.8s linear 2.7s infinite}
+@keyframes spinup{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.arm{transform-origin:72.4% 20.9%;transform:rotate(-26deg) scale(1.025)}
+.disc.play .arm{animation:armin 2.2s cubic-bezier(.45,0,.25,1) both}
+.hit{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#ffe08a,#e7b53a);color:#1a1206;font:700 18px "Work Sans",sans-serif;cursor:pointer;box-shadow:0 0 28px rgba(231,181,58,.35);margin-bottom:12px}
+.hit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hit[aria-pressed="true"]{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.btn.alt{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none}
+@keyframes armin{0%{transform:rotate(-26deg) scale(1.025)}78%{transform:rotate(0) scale(1.025)}100%{transform:rotate(0) scale(1)}}
+@keyframes breathe{50%{filter:drop-shadow(0 0 64px rgba(231,181,58,.42))}}
+.tag{font-family:Cinzel,serif;font-weight:600;font-size:clamp(17px,2.4vw,24px);letter-spacing:.04em;color:var(--silver);margin:22px 0 4px}
+.tag b{color:var(--gold2);font-weight:800}
+.eq{display:flex;align-items:flex-end;gap:4px;height:34px;margin:26px auto 22px}
+.eq i{width:5px;border-radius:2px;background:linear-gradient(var(--gold2),var(--gold));animation:bounce 1.1s ease-in-out infinite alternate}
+@keyframes bounce{from{height:18%}to{height:100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#140d00;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 6px 30px rgba(231,181,58,.3)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.handle{margin:14px 0 0;color:var(--mute);font-size:15px}
+.handle a{color:var(--gold2)}
+</style>
+<main class="hero">
+<div class="disc" role="img" aria-label="Darkbound Music logo: a gold DB monogram over a spinning platinum record, a gold tone arm swinging onto it, framed in silver scrollwork set with blue sapphires">
+<img class="rec" src="record.webp" alt="">
+<img class="top" src="top.webp" alt="">
+<img class="arm" src="arm.webp" alt="">
+</div>
+<div class="eq" id="eq" aria-hidden="true"></div>
+<button class="hit" id="hit" type="button" aria-pressed="false">Hear the latest hit</button>
+<div class="pop" id="pop" role="region" aria-label="Now playing: Enough" aria-hidden="true" inert>
+<span class="cv"><img src="cover.jpg" alt="Enough cover" onerror="this.replaceWith('ENOUGH')"></span>
+<span><b>Enough</b><small>Charlie Zhou Shen</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star and MTV EMA winner makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="cred">Produced by Cirkut</em>
+<details class="credits"><summary>Full credits</summary><dl>
+<dt>Lyrics</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
+<dt>Composed by</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
+<dt>Produced by</dt><dd>Cirkut (Cirkut Breaker)</dd>
+<dt>Co-produced by</dt><dd>David Bradley Wilson Jr. “Dwilly”, Orion Kiho Meshorer</dd>
+<dt>Vocal production</dt><dd>Kuk Harrell</dd>
+<dt>Mixed by</dt><dd>Derek Dakota</dd>
+<dt>Mastered by</dt><dd>Derek Dakota</dd>
+<dt>A&amp;R</dt><dd>Frederic, C. Banks/Darkbound Music</dd>
+</dl></details>
+<a class="sp" href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener">Listen on Spotify ›</a></span></div>
+<audio id="song" preload="none" src="enough.mp3"></audio>
+<a class="btn alt" href="#info">Reach out for the hits</a>
+<p class="handle"><a href="#info">Get in touch</a></p>
+</main>
+
+<style>
+.ticker{border-block:1px solid #3a2e14;background:#0a0804;overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;animation:scroll 120s linear infinite;padding:14px 0}
+.ticker:hover .track{animation-play-state:paused}
+.track a,.dup{display:inline-flex}
+.track a{font-weight:500;font-size:clamp(15px,1.7vw,17px);color:var(--silver);padding:0 20px;text-decoration:none}
+.track a b{font-family:Cinzel,serif;font-weight:800;color:var(--gold2);margin-right:8px}
+.track a:hover,.track a:focus-visible{color:#fff;text-decoration:underline}
+.track em{color:var(--blue);font-style:normal;align-self:center}
+.ticker:focus-within .track{animation-play-state:paused}
+.tlabel{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px 16px 0;color:var(--mute);font-size:13px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:16px}
+</style>
+<div class="tlabel"><span>Music news from Billboard, Spotify and Apple Music</span><span>Updated Dec 21, 2026</span></div>
+<div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
+<footer>© <span id="yr"></span> Darkbound Music · <a href="#info">Info</a></footer>
+
+<style>
+#info{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 30%,#1d1508 0%,#000 65%);display:none;overflow-y:auto}
+#info.on{display:block}
+.iw{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 48px;text-align:center}
+.ilogo{position:relative;width:min(46vw,220px);aspect-ratio:1;margin:0 auto}.ilogo img{position:absolute;inset:0;width:100%;height:100%}
+.iw h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--gold2);margin:18px 0 8px}
+.iw .lead{color:var(--mute);margin:0 auto 30px;max-width:46ch}
+.rows{display:grid;gap:14px;text-align:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #3a2e14;border-radius:14px;padding:16px 18px;background:#0a0804}
+.row b{display:block;font-family:Cinzel,serif;color:var(--gold2);font-size:15px;letter-spacing:.04em}
+.row span{font-size:17px;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font:600 15px "Work Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.mini:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.back{margin-top:30px}
+footer a{color:var(--gold2)}
+</style>
+<section id="info" aria-label="Get in touch">
+<div class="iw">
+<div class="ilogo" role="img" aria-label="Darkbound Music logo"><img src="record.webp" alt=""><img src="top.webp" alt=""></div>
+<h1>Get in touch</h1>
+<p class="lead">Artists, labels, music supervisors and press: reach out for production, A&amp;R and collaborations.</p>
+<div class="rows">
+<div class="row"><div><b>Email</b><span>info@darkboundmusic.com</span></div><button class="mini" id="copy" type="button">Copy</button></div>
+<div class="row"><div><b>Instagram</b><span>@darkboundmusic</span></div><a class="mini" href="https://www.instagram.com/darkboundmusic/">Open</a></div>
+</div>
+<p class="back"><a class="btn" href="#top">Back to Darkbound</a></p>
+</div>
+</section>
+
+<script>
+{
+const news=[
+ ["Billboard","Mariah Carey's \u201cAll I Want for Christmas Is You\u201d claims a 24th week at No. 1 on the Hot 100","https://www.billboard.com/lists/don-toliver-mariah-carey-wham-chart-highlights-dec-19-2026/"],
+ ["Billboard","Don Toliver debuts at No. 1 on the Billboard 200 with 207,000 units","https://www.billboard.com/lists/don-toliver-mariah-carey-wham-chart-highlights-dec-19-2026/"],
+ ["Spotify","The Billions Club at 10: how the world listens now","https://investors.spotify.com/news/default.aspx"],
+ ["Billboard","Wham! and Elton John battle for the U.K. Christmas No. 1","https://www.billboard.com/music/chart-beat/uk-christmas-number-one-2026-wham-elton-john-1236410964/"],
+ ["Spotify","Inside the music of \u2018Dune: Part Three\u2019 with Hans Zimmer","https://investors.spotify.com/news/default.aspx"],
+ ["Billboard","Olivia Rodrigo says she wrote roughly 250 songs that will never be released","https://www.billboard.com/date/2026/12/page/7/"],
+ ["Spotify","Spotify cuts about 5% of its workforce in a company reorganization","https://newsroom.spotify.com/2026-12-09/an-update-on-december-2026-organizational-changes/"],
+ ["Billboard","Pretty Lights, 2manyDJs and Romy join the Ultra 2027 lineup","https://www.billboard.com/date/2026/12/page/7/"],
+ ["Spotify","Goo Goo Dolls\u2019 \u201cIris\u201d is the most-streamed rock song on Spotify this December","https://radiorock.com.br/en/news/most-streamed-rock-songs-spotify-december-2026"],
+ ["Apple Music","Apple Music introduces Selfie Sing","https://www.apple.com/za/newsroom/archive/apple-music/"],
+ ["Apple Music","Replay \u201926 launches with a new All Time listening dashboard","https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
+ ["Apple Music","Olivia Dean is Apple Music\u2019s Artist of the Year for 2026","https://www.apple.com/za/newsroom/archive/apple-music/"],
+ ["Apple Music","New \u2018Carols Covered\u2019 collection with Wyatt Flores, Lukas Graham and more","https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
+ ["Spotify","Spotify Wrapped 2026 is out","https://www.yahoo.com/entertainment/music/articles/spotify-wrapped-2026-officially-see-122528378.html"]
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
+document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
+document.getElementById('eq').innerHTML=Array.from({length:24},(_,i)=>`<i style="animation-delay:${(-(i*0.137)%1.1).toFixed(2)}s;animation-duration:${(0.7+((i*7)%5)*0.12).toFixed(2)}s"></i>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song');let dropT;
+hit.addEventListener('click',()=>{
+ if(hit.getAttribute('aria-pressed')==='true'){song.pause();pop.classList.remove('on');pop.setAttribute('aria-hidden','true');pop.inert=true;disc.classList.remove('play');clearTimeout(dropT);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit';return}
+ disc.classList.remove('play');void disc.offsetWidth;disc.classList.add('play');hit.setAttribute('aria-pressed','true');hit.textContent='Now playing: Enough · Pause';
+ song.load();dropT=setTimeout(()=>{song.currentTime=0;song.play().catch(()=>{});pop.classList.add('on');pop.removeAttribute('aria-hidden');pop.inert=false},1750);
+});
+song.addEventListener('ended',()=>{disc.classList.remove('play');hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'});
+
+const iv=document.getElementById('info');const route=()=>{const on=location.hash==='#info';iv.classList.toggle('on',on);if(on)iv.scrollTop=0};addEventListener('hashchange',route);route();
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('info@darkboundmusic.com');cp.textContent='Copied'}catch(e){cp.textContent='Select it above'}setTimeout(()=>cp.textContent='Copy',2200)});
+
+}
+</script>
+</body>
+</html>
