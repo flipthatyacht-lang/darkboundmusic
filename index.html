@@ -15,7 +15,7 @@ body{margin:0;color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;ov
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.pop{text-align:left;position:fixed;right:clamp(12px,3vw,40px);top:clamp(12px,4vh,40px);transform:translateX(130%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .4s;z-index:15;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;background:#0c0904;border:1.5px solid var(--gold);box-shadow:0 0 40px rgba(231,181,58,.3);text-decoration:none;color:#fff;max-width:92vw}
+.pop{text-align:left;max-height:calc(100vh - 32px);overflow:auto;position:fixed;right:clamp(12px,3vw,40px);top:clamp(12px,4vh,40px);transform:translateX(130%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .4s;z-index:15;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;background:#0c0904;border:1.5px solid var(--gold);box-shadow:0 0 40px rgba(231,181,58,.3);text-decoration:none;color:#fff;max-width:92vw}
 .pop.on{transform:none;opacity:1}
 .pop .cv{width:96px;height:96px;align-self:flex-start;border-radius:10px;flex:none;background:linear-gradient(135deg,#2a1f08,#e7b53a);display:grid;place-items:center;font:800 14px Cinzel,serif;color:#1a1206;overflow:hidden}
 .pop .cv img{width:100%;height:100%;object-fit:cover}
@@ -26,30 +26,32 @@ a{color:inherit}
 .pop .cred{display:block;font-style:normal;font-size:13px;color:var(--gold2);letter-spacing:.02em}
 .pop .sp{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1ed760;font-size:15px;text-decoration:none}
 .credits{margin-top:4px}
-.credits summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--gold2)}
-.credits summary:focus-visible,.pop .sp:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.credits dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.35;max-height:40vh;overflow:auto}
+.credits .ch{font:700 14px "Work Sans",sans-serif;color:var(--gold2);display:block;margin-top:6px}
+.pop .sp:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.credits dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.35;}
 .credits dt{color:var(--mute)}.credits dd{margin:0;color:#e9e2d0}
 .pop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (min-width:1100px){.pop{width:340px;max-width:340px;padding:14px;flex-direction:column;align-items:stretch}.pop .cv{width:72px;height:72px}.credits dl{grid-template-columns:1fr;gap:0}.credits dt{margin-top:5px;font-size:12px}.credits dd{font-size:13px}}
+@media (max-width:1099px){.pop{position:static;transform:none;opacity:1;display:none;margin:18px auto 0;max-width:min(92vw,520px);max-height:none}.pop.on{display:flex}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 12px 20px;background:radial-gradient(ellipse at 50% 45%,#1d1508 0%,#000 62%)}
-.disc{position:relative;width:min(92vw,76vh,820px);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,#000 0 47%,transparent 48%);border-radius:50%;filter:drop-shadow(0 0 48px rgba(231,181,58,.28))}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 12px 20px;background:#000}
+.disc{position:relative;width:min(92vw,76vh,820px);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,#000 0 47%,transparent 48%);border-radius:50%;}
 .disc img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .rec{transform-origin:50.1% 40.1%;animation:spinup 2.4s ease-in .3s both,spin 1.8s linear 2.7s infinite}
 @keyframes spinup{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.arm{transform-origin:72.4% 20.9%;transform:rotate(-26deg) scale(1.025)}
-.disc.play .arm{animation:armin 2.2s cubic-bezier(.45,0,.25,1) both}
+.arm{transform-origin:72.4% 20.9%;--a:-30deg;--lift:1.025;transform:rotate(var(--a)) scale(var(--lift));transition:transform 1.6s cubic-bezier(.45,0,.25,1)}
+.arm.track{transition:transform 1s linear}
 .hit{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#ffe08a,#e7b53a);color:#1a1206;font:700 18px "Work Sans",sans-serif;cursor:pointer;box-shadow:0 0 28px rgba(231,181,58,.35);margin-bottom:12px}
 .hit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hit[aria-pressed="true"]{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
 .btn.alt{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none}
-@keyframes armin{0%{transform:rotate(-26deg) scale(1.025)}78%{transform:rotate(0) scale(1.025)}100%{transform:rotate(0) scale(1)}}
-@keyframes breathe{50%{filter:drop-shadow(0 0 64px rgba(231,181,58,.42))}}
+
+
 .tag{font-family:Cinzel,serif;font-weight:600;font-size:clamp(17px,2.4vw,24px);letter-spacing:.04em;color:var(--silver);margin:22px 0 4px}
 .tag b{color:var(--gold2);font-weight:800}
 .eq{display:flex;align-items:flex-end;gap:4px;height:34px;margin:26px auto 22px}
@@ -71,8 +73,7 @@ a{color:inherit}
 <button class="hit" id="hit" type="button" aria-pressed="false">Hear the latest hit</button>
 <div class="pop" id="pop" role="region" aria-label="Now playing: Enough" aria-hidden="true" inert>
 <span class="cv"><img src="cover.jpg" alt="Enough cover" onerror="this.replaceWith('ENOUGH')"></span>
-<span><b>Enough</b><small>Charlie Zhou Shen</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star and MTV EMA winner makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="cred">Produced by Cirkut</em>
-<details class="credits"><summary>Full credits</summary><dl>
+<span><b>Enough</b><small>Charlie Zhou Shen</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star and MTV EMA winner makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><div class="credits"><b class="ch">Credits</b><dl>
 <dt>Lyrics</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
 <dt>Composed by</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
 <dt>Produced by</dt><dd>Cirkut (Cirkut Breaker)</dd>
@@ -81,7 +82,7 @@ a{color:inherit}
 <dt>Mixed by</dt><dd>Derek Dakota</dd>
 <dt>Mastered by</dt><dd>Derek Dakota</dd>
 <dt>A&amp;R</dt><dd>Frederic, C. Banks/Darkbound Music</dd>
-</dl></details>
+</dl></div>
 <a class="sp" href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener">Listen on Spotify ›</a></span></div>
 <audio id="song" preload="none" src="enough.mp3"></audio>
 <a class="btn alt" href="#info">Reach out for the hits</a>
@@ -107,10 +108,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:16px}
 <footer>© <span id="yr"></span> Darkbound Music · <a href="#info">Info</a></footer>
 
 <style>
-#info{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 30%,#1d1508 0%,#000 65%);display:none;overflow-y:auto}
+#info{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow-y:auto}
 #info.on{display:block}
 .iw{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 48px;text-align:center}
-.ilogo{position:relative;width:min(46vw,220px);aspect-ratio:1;margin:0 auto}.ilogo img{position:absolute;inset:0;width:100%;height:100%}
+.ilogo{display:block;width:min(60vw,280px);aspect-ratio:1;margin:0 auto}
 .iw h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--gold2);margin:18px 0 8px}
 .iw .lead{color:var(--mute);margin:0 auto 30px;max-width:46ch}
 .rows{display:grid;gap:14px;text-align:start}
@@ -124,7 +125,7 @@ footer a{color:var(--gold2)}
 </style>
 <section id="info" aria-label="Get in touch">
 <div class="iw">
-<div class="ilogo" role="img" aria-label="Darkbound Music logo"><img src="record.webp" alt=""><img src="top.webp" alt=""></div>
+<img class="ilogo" src="logo_full.webp" alt="Darkbound Music logo">
 <h1>Get in touch</h1>
 <p class="lead">Artists, labels, music supervisors and press: reach out for production, A&amp;R and collaborations.</p>
 <div class="rows">
@@ -158,13 +159,19 @@ const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
 document.getElementById('eq').innerHTML=Array.from({length:24},(_,i)=>`<i style="animation-delay:${(-(i*0.137)%1.1).toFixed(2)}s;animation-duration:${(0.7+((i*7)%5)*0.12).toFixed(2)}s"></i>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
-const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song');let dropT;
+const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
+const PARK=-30,EDGE=-14.5,END=8;let dropT,playing=false;
+const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
+const showPop=on=>{pop.classList.toggle('on',on);on?pop.removeAttribute('aria-hidden'):pop.setAttribute('aria-hidden','true');pop.inert=!on};
+function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
 hit.addEventListener('click',()=>{
- if(hit.getAttribute('aria-pressed')==='true'){song.pause();pop.classList.remove('on');pop.setAttribute('aria-hidden','true');pop.inert=true;disc.classList.remove('play');clearTimeout(dropT);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit';return}
- disc.classList.remove('play');void disc.offsetWidth;disc.classList.add('play');hit.setAttribute('aria-pressed','true');hit.textContent='Now playing: Enough · Pause';
- song.load();dropT=setTimeout(()=>{song.currentTime=0;song.play().catch(()=>{});pop.classList.add('on');pop.removeAttribute('aria-hidden');pop.inert=false},1750);
+ if(playing){stop();return}
+ playing=true;hit.setAttribute('aria-pressed','true');hit.textContent='Now playing: Enough · Pause';
+ arm.classList.remove('track');setArm(EDGE,1.025);
+ dropT=setTimeout(()=>{setArm(EDGE,1);dropT=setTimeout(()=>{arm.classList.add('track');song.currentTime=0;song.play().catch(()=>{});showPop(true)},350)},1650);
 });
-song.addEventListener('ended',()=>{disc.classList.remove('play');hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'});
+song.addEventListener('timeupdate',()=>{if(!playing||!song.duration)return;setArm(EDGE+(END-EDGE)*(song.currentTime/song.duration),1)});
+song.addEventListener('ended',stop);
 
 const iv=document.getElementById('info');const route=()=>{const on=location.hash==='#info';iv.classList.toggle('on',on);if(on)iv.scrollTop=0};addEventListener('hashchange',route);route();
 const cp=document.getElementById('copy');
