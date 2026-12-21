@@ -22,6 +22,7 @@ a{color:inherit}
 .pop b{display:block;font:800 18px Cinzel,serif;color:var(--gold2)}
 .pop small{display:block;color:var(--mute);font-size:15px}
 .pop .bio{display:block;font-style:normal;font-size:14px;line-height:1.4;color:#e9e2d0;margin:4px 0 2px;max-width:34ch}
+.pop .gold{color:var(--gold2);font-weight:600}
 .pop cite{font-style:italic}
 .pop .cred{display:block;font-style:normal;font-size:13px;color:var(--gold2);letter-spacing:.02em}
 .pop .sp{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1ed760;font-size:15px;text-decoration:none}
@@ -44,7 +45,7 @@ a{color:inherit}
 .rec{transform-origin:50.1% 40.1%;animation:spinup 2.4s ease-in .3s both,spin 1.8s linear 2.7s infinite}
 @keyframes spinup{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.arm{transform-origin:72.4% 20.9%;--a:-30deg;--lift:1.025;transform:rotate(var(--a)) scale(var(--lift));transition:transform 1.6s cubic-bezier(.45,0,.25,1)}
+.arm{transform-origin:72.375% 20.6%;--a:-30deg;--lift:1.025;transform:rotate(var(--a)) scale(var(--lift));transition:transform 1.6s cubic-bezier(.45,0,.25,1)}
 .arm.track{transition:transform 1s linear}
 .hit{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#ffe08a,#e7b53a);color:#1a1206;font:700 18px "Work Sans",sans-serif;cursor:pointer;box-shadow:0 0 28px rgba(231,181,58,.35);margin-bottom:12px}
 .hit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -63,6 +64,8 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:15px}
 .handle a{color:var(--gold2)}
 </style>
+<div class="tlabel"><span>Music news from Billboard, Spotify and Apple Music</span><span>Updated Dec 21, 2026</span></div>
+<div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <div class="disc" role="img" aria-label="Darkbound Music logo: a gold DB monogram over a spinning platinum record, a gold tone arm swinging onto it, framed in silver scrollwork set with blue sapphires">
 <img class="rec" src="record.webp" alt="">
@@ -81,12 +84,33 @@ a{color:inherit}
 <dt>Vocal production</dt><dd>Kuk Harrell</dd>
 <dt>Mixed by</dt><dd>Derek Dakota</dd>
 <dt>Mastered by</dt><dd>Derek Dakota</dd>
-<dt>A&amp;R</dt><dd>Frederic, C. Banks/Darkbound Music</dd>
+<dt>A&amp;R</dt><dd>Frederic, C. Banks/<span class="gold">Darkbound Music</span></dd>
 </dl></div>
 <a class="sp" href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener">Listen on Spotify ›</a></span></div>
 <audio id="song" preload="none" src="enough.mp3"></audio>
-<a class="btn alt" href="#info">Reach out for the hits</a>
-<p class="handle"><a href="#info">Get in touch</a></p>
+<button class="btn alt" id="reach" type="button" aria-expanded="false" aria-controls="info">Get in touch</button>
+<section id="info" class="panel" aria-label="Get in touch" hidden>
+<h2>Get in touch</h2>
+<p class="lead">Artists, labels, music supervisors and press: tell us what you need for production, A&amp;R and collaborations.</p>
+<form id="cform" novalidate>
+<div class="f2">
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+</div>
+<div class="f2">
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+<label>Artist / company<input name="company" autocomplete="organization"></label>
+</div>
+<label>What do you need?<select name="need"><option>Production</option><option>A&amp;R</option><option>Collaboration</option><option>Licensing</option><option>Press</option><option>Other</option></select></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<p class="ferr" id="ferr" role="alert"></p>
+<button class="btn" type="submit">Send to Darkbound Music</button>
+</form>
+<div class="rows">
+<div class="row"><div><b>Email</b><span>info@darkboundmusic.com</span></div><button class="mini" id="copy" type="button">Copy</button></div>
+</div>
+</section>
+<a class="btn hitsbtn" href="#hits">Reach out for the hits</a>
 </main>
 
 <style>
@@ -103,38 +127,50 @@ a{color:inherit}
 @keyframes scroll{to{transform:translateX(-50%)}}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:16px}
 </style>
-<div class="tlabel"><span>Music news from Billboard, Spotify and Apple Music</span><span>Updated Dec 21, 2026</span></div>
-<div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
-<footer>© <span id="yr"></span> Darkbound Music · <a href="#info">Info</a></footer>
 
 <style>
-#info{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow-y:auto}
-#info.on{display:block}
-.iw{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 48px;text-align:center}
-.ilogo{display:block;width:min(60vw,280px);aspect-ratio:1;margin:0 auto}
-.iw h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--gold2);margin:18px 0 8px}
-.iw .lead{color:var(--mute);margin:0 auto 30px;max-width:46ch}
+#hits{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow-y:auto}
+#hits.on{display:block}
+.hw{max-width:640px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 48px;text-align:center}
+.hw img{display:block;width:min(64vw,300px);aspect-ratio:1;margin:0 auto}
+.hw h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;color:var(--gold2);margin:20px 0 10px}
+.hw p{color:var(--silver);margin:0 auto 26px;max-width:44ch}
+.hw .mail{display:inline-block;font:600 clamp(20px,3vw,26px) "Work Sans",sans-serif;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;margin-bottom:30px;overflow-wrap:anywhere}
+.hw .mail:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.hitsbtn{margin-top:14px}
+</style>
+<section id="hits" aria-label="Reach out for the hits">
+<div class="hw">
+<img src="logo_full.webp" alt="Darkbound Music logo">
+<h1>Reach out for the hits</h1>
+<p>Big sounds, big hits. For production, A&amp;R and collaborations, email Darkbound Music.</p>
+<a class="mail" href="mailto:info@darkboundmusic.com?subject=Hits">info@darkboundmusic.com</a>
+<p><a class="btn" href="#top">Back to Darkbound</a></p>
+</div>
+</section>
+<footer>© <span id="yr"></span> Darkbound Music · <a href="#info" id="finfo">Info</a></footer>
+
+<style>
+.panel{width:min(92vw,640px);margin:22px auto 0;text-align:start;border:1px solid #3a2e14;border-radius:18px;background:#0a0804;padding:clamp(18px,4vw,30px)}
+.panel h2{font-family:Cinzel,serif;font-weight:800;font-size:clamp(26px,4vw,34px);color:var(--gold2);margin:0 0 6px}
+.panel .lead{color:var(--mute);margin:0 0 20px}
+#cform{display:grid;gap:14px;margin-bottom:22px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#cform label{display:grid;gap:6px;font-size:15px;color:var(--silver)}
+.opt{color:var(--mute)}
+#cform input,#cform select,#cform textarea{font:16px "Work Sans",sans-serif;color:#fff;background:#000;border:1px solid #5a4720;border-radius:10px;padding:12px;min-height:46px;width:100%;box-sizing:border-box}
+#cform input:focus-visible,#cform select:focus-visible,#cform textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.ferr{color:#ff8a7a;margin:0;min-height:1em}
+#cform .btn{justify-self:start;border:0;cursor:pointer;font-family:"Work Sans",sans-serif}
 .rows{display:grid;gap:14px;text-align:start}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #3a2e14;border-radius:14px;padding:16px 18px;background:#0a0804}
 .row b{display:block;font-family:Cinzel,serif;color:var(--gold2);font-size:15px;letter-spacing:.04em}
 .row span{font-size:17px;overflow-wrap:anywhere}
 .mini{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font:600 15px "Work Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .mini:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.back{margin-top:30px}
 footer a{color:var(--gold2)}
 </style>
-<section id="info" aria-label="Get in touch">
-<div class="iw">
-<img class="ilogo" src="logo_full.webp" alt="Darkbound Music logo">
-<h1>Get in touch</h1>
-<p class="lead">Artists, labels, music supervisors and press: reach out for production, A&amp;R and collaborations.</p>
-<div class="rows">
-<div class="row"><div><b>Email</b><span>info@darkboundmusic.com</span></div><button class="mini" id="copy" type="button">Copy</button></div>
-<div class="row"><div><b>Instagram</b><span>@darkboundmusic</span></div><a class="mini" href="https://www.instagram.com/darkboundmusic/">Open</a></div>
-</div>
-<p class="back"><a class="btn" href="#top">Back to Darkbound</a></p>
-</div>
-</section>
+
 
 <script>
 {
@@ -160,7 +196,7 @@ document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="t
 document.getElementById('eq').innerHTML=Array.from({length:24},(_,i)=>`<i style="animation-delay:${(-(i*0.137)%1.1).toFixed(2)}s;animation-duration:${(0.7+((i*7)%5)*0.12).toFixed(2)}s"></i>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
-const PARK=-30,EDGE=-14.5,END=8;let dropT,playing=false;
+const PARK=-30,EDGE=-14.5,END=2;let dropT,playing=false;
 const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
 const showPop=on=>{pop.classList.toggle('on',on);on?pop.removeAttribute('aria-hidden'):pop.setAttribute('aria-hidden','true');pop.inert=!on};
 function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
@@ -173,7 +209,18 @@ hit.addEventListener('click',()=>{
 song.addEventListener('timeupdate',()=>{if(!playing||!song.duration)return;setArm(EDGE+(END-EDGE)*(song.currentTime/song.duration),1)});
 song.addEventListener('ended',stop);
 
-const iv=document.getElementById('info');const route=()=>{const on=location.hash==='#info';iv.classList.toggle('on',on);if(on)iv.scrollTop=0};addEventListener('hashchange',route);route();
+const iv=document.getElementById('info'),reach=document.getElementById('reach');
+function openInfo(scroll){iv.hidden=false;reach.setAttribute('aria-expanded','true');if(scroll)iv.scrollIntoView({behavior:'smooth',block:'start'})}
+reach.addEventListener('click',()=>{if(iv.hidden)openInfo(true);else{iv.hidden=true;reach.setAttribute('aria-expanded','false')}});
+document.getElementById('finfo').addEventListener('click',e=>{e.preventDefault();openInfo(true)});
+if(location.hash==='#info')openInfo(true);
+const hp=document.getElementById('hits');const hroute=()=>{const on=location.hash==='#hits';hp.classList.toggle('on',on);if(on)hp.scrollTop=0};addEventListener('hashchange',hroute);hroute();
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=document.getElementById('ferr');
+ const v=n=>f.elements[n].value.trim();
+ if(!v('name')||!v('email')||!v('message')||!f.elements.email.checkValidity()){err.textContent='Please add your name, a valid email and a message.';return}
+ err.textContent='';
+ const body=`Name: ${v('name')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nArtist / company: ${v('company')}\nNeed: ${v('need')}\n\n${v('message')}`;
+ location.href='mailto:info@darkboundmusic.com?subject='+encodeURIComponent('Darkbound Music: '+v('need')+' from '+v('name'))+'&body='+encodeURIComponent(body);});
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('info@darkboundmusic.com');cp.textContent='Copied'}catch(e){cp.textContent='Select it above'}setTimeout(()=>cp.textContent='Copy',2200)});
 
