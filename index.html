@@ -68,8 +68,8 @@ a{color:inherit}
 .credits dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.35;}
 .credits dt{color:var(--mute)}.credits dd{margin:0;color:#e9e2d0}
 .pop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media (min-width:1100px){.pop{width:340px;max-width:340px;padding:14px;flex-direction:column;align-items:stretch}.pop .cv{width:72px;height:72px}.credits dl{grid-template-columns:1fr;gap:0}.credits dt{margin-top:5px;font-size:12px}.credits dd{font-size:13px}}
-@media (max-width:1099px){.pop{position:static;transform:none;opacity:1;display:none;margin:18px auto 0;max-width:min(92vw,520px);max-height:none}.pop.on{display:flex}}
+@media (min-width:1100px){.pop{top:84px!important;max-height:calc(100vh - 100px)!important}#pop .role{display:none}.popL{left:clamp(12px,3vw,40px);right:auto;transform:translateX(-130%)}.popL .role{border-top:0;margin-top:0;padding-top:0}.pop{width:340px;max-width:340px;padding:14px;flex-direction:column;align-items:stretch}.pop .cv{width:72px;height:72px}.credits dl{grid-template-columns:1fr;gap:0}.credits dt{margin-top:5px;font-size:12px}.credits dd{font-size:13px}}
+@media (max-width:1099px){.popL{display:none!important}.pop{position:static;transform:none;opacity:1;display:none;margin:18px auto 0;max-width:min(92vw,520px);max-height:none}.pop.on{display:flex}}
 .latest{width:min(92vw,720px);margin:56px auto 0;text-align:left}
 .latest h2{font:800 clamp(28px,4.2vw,40px)/1.1 Cinzel,serif;color:var(--gold2);margin:0 0 16px;text-align:center}
 .lcard{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:22px;align-items:start;padding:22px;border:1.5px solid var(--gold);border-radius:18px;background:#0c0904}
@@ -139,6 +139,10 @@ a{color:inherit}
 </div>
 <div class="eq" id="eq" aria-hidden="true"></div>
 <button class="hit" id="hit" type="button" aria-pressed="false">Hear the latest hit</button>
+<div class="pop popL" id="popL" role="region" aria-label="Behind Enough" aria-hidden="true" inert><em class="role"><b class="bh">Behind “Enough”</b><span class="gold">Darkbound Music</span> A&amp;R’d and coordinated this #1 hit for Tencent Music Entertainment (TME). We brought together Grammy Producer of the Year Cirkut and his writers and producers with Zhou Shen, TME’s Male Artist of the Year and one of China’s most celebrated voices. Released December 22, 2026, “Enough” debuted at #1 on QQ Music and Tencent Music’s UNI Chart on release day.
+<span class="magic"><b>We make the magic happen.</b> We put hit makers with hit artists around the world and see every record through, from the first call to the finished song.</span>
+<b class="bridge">Darkbound Music. The bridge between the world’s hit makers and its biggest stars.</b>
+<a class="nexthit" href="#info" data-next="1">Let’s make your next hit →</a></em></div>
 <div class="pop" id="pop" role="region" aria-label="Now playing: Enough" aria-hidden="true" inert>
 <span class="cv"><img src="cover.jpg" alt="Enough cover" onerror="this.replaceWith('ENOUGH')"></span>
 <span><b>Enough</b><small>Charlie Zhou Shen · Released Dec 22, 2026</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star, TME Male Artist of the Year and MTV EMA winner, makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="role"><b class="bh">Behind “Enough”</b><span class="gold">Darkbound Music</span> A&amp;R’d and coordinated this #1 hit for Tencent Music Entertainment (TME). We brought together Grammy Producer of the Year Cirkut and his writers and producers with Zhou Shen, TME’s Male Artist of the Year and one of China’s most celebrated voices. Released December 22, 2026, “Enough” debuted at #1 on QQ Music and Tencent Music’s UNI Chart on release day.
@@ -292,7 +296,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
 const PARK=-30,EDGE=-14;let dropT,playing=false;
 const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
-const showPop=on=>{pop.classList.toggle('on',on);on?pop.removeAttribute('aria-hidden'):pop.setAttribute('aria-hidden','true');pop.inert=!on};
+const popL=document.getElementById('popL');const showPop=on=>{[pop,popL].forEach(el=>{el.classList.toggle('on',on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true');el.inert=!on})};
 function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
 hit.addEventListener('click',()=>{
  if(playing){stop();return}
