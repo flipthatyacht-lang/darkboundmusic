@@ -70,6 +70,27 @@ a{color:inherit}
 .pop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (min-width:1100px){.pop{width:340px;max-width:340px;padding:14px;flex-direction:column;align-items:stretch}.pop .cv{width:72px;height:72px}.credits dl{grid-template-columns:1fr;gap:0}.credits dt{margin-top:5px;font-size:12px}.credits dd{font-size:13px}}
 @media (max-width:1099px){.pop{position:static;transform:none;opacity:1;display:none;margin:18px auto 0;max-width:min(92vw,520px);max-height:none}.pop.on{display:flex}}
+.latest{width:min(92vw,720px);margin:56px auto 0;text-align:left}
+.latest h2{font:800 clamp(28px,4.2vw,40px)/1.1 Cinzel,serif;color:var(--gold2);margin:0 0 16px;text-align:center}
+.lcard{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:22px;align-items:start;padding:22px;border:1.5px solid var(--gold);border-radius:18px;background:#0c0904}
+@media (max-width:600px){.lcard{grid-template-columns:1fr}}
+.lcard .cv{width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;display:block;background:#2a1f08}
+.lcard .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.lcard b{display:block;font:800 26px Cinzel,serif;color:var(--gold2)}
+.lcard small{display:block;color:var(--mute);font-size:15px}
+.lcard .bio,.lcard .role{display:block;font-style:normal;font-size:16px;line-height:1.6;color:#e9e2d0;margin-top:10px}
+.lcard .role{margin-top:14px;padding-top:14px;border-top:1px solid #3a2e14}
+.lcard .gold{color:var(--gold2);font-weight:600}
+.lcard .bh{font-size:19px;margin-bottom:6px}
+.lcard .magic{display:block;margin-top:10px}.lcard .magic b{display:inline;font:800 18px Cinzel,serif}
+.lcard .bridge{font-size:17px;margin-top:10px}
+.lcard .nexthit{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e7b53a);color:#1a1206;font:700 16px "Work Sans",sans-serif;text-decoration:none}
+.lcard .nexthit:focus-visible,.lcard .sp:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lcard .credits .ch{font:700 16px "Work Sans",sans-serif;color:var(--gold2);margin-top:14px}
+.lcard .credits dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;line-height:1.45;margin:6px 0 0}
+.lcard .credits dt{color:var(--mute)}.lcard .credits dd{margin:0;color:#e9e2d0}
+.lcard .sp{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1ed760;font-size:16px;text-decoration:none;margin-top:8px}
+.lcard cite{font-style:italic}
 .why{width:min(92vw,640px);margin:56px auto 8px;text-align:center}
 .why h2{font:800 clamp(28px,4.2vw,40px)/1.1 Cinzel,serif;color:var(--gold2);margin:0 0 14px;letter-spacing:.02em}
 .why p{color:#e9e2d0;font-size:17px;line-height:1.7;margin:0 0 14px}
@@ -159,6 +180,23 @@ a{color:inherit}
 </div>
 </section>
 <a class="btn hitsbtn" href="#hits">Reach out for the hits</a>
+<section class="latest" aria-labelledby="lath"><h2 id="lath">Latest hit</h2><div class="lcard">
+<span class="cv"><img src="cover.jpg" alt="Enough single cover" onerror="this.replaceWith('ENOUGH')"></span>
+<span><b>Enough</b><small>Charlie Zhou Shen · Released Dec 22, 2026</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star, TME Male Artist of the Year and MTV EMA winner, makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="role"><b class="bh">Behind “Enough”</b><span class="gold">Darkbound Music</span> A&amp;R’d and coordinated this #1 hit for Tencent Music Entertainment (TME). We brought together Grammy Producer of the Year Cirkut and his writers and producers with Zhou Shen, TME’s Male Artist of the Year and one of China’s most celebrated voices. Released December 22, 2026, “Enough” debuted at #1 on QQ Music and Tencent Music’s UNI Chart on release day.
+<span class="magic"><b>We make the magic happen.</b> We put hit makers with hit artists around the world and see every record through, from the first call to the finished song.</span>
+<b class="bridge">Darkbound Music. The bridge between the world’s hit makers and its biggest stars.</b>
+<a class="nexthit" href="#info" data-next="1">Let’s make your next hit →</a></em>
+<div class="credits"><b class="ch">Credits</b><dl>
+<dt>A&amp;R</dt><dd>Frederic, C. Banks/<span class="gold">Darkbound Music</span></dd>
+<dt>Lyrics</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
+<dt>Composed by</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
+<dt>Produced by</dt><dd>Cirkut (Cirkut Breaker)</dd>
+<dt>Co-produced by</dt><dd>David Bradley Wilson Jr. “Dwilly”, Orion Kiho Meshorer</dd>
+<dt>Vocal production</dt><dd>Kuk Harrell</dd>
+<dt>Mixed by</dt><dd>Derek Dakota</dd>
+<dt>Mastered by</dt><dd>Derek Dakota</dd>
+</dl></div>
+<a class="sp" href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener">Listen on Spotify ›</a></span></div></section>
 <section class="why" aria-labelledby="whyh">
 <h2 id="whyh">Why Darkbound</h2>
 <p class="lede">Every great record is born in the dark.</p>
@@ -268,7 +306,7 @@ const iv=document.getElementById('info'),reach=document.getElementById('reach');
 function openInfo(scroll){iv.hidden=false;reach.setAttribute('aria-expanded','true');if(scroll)iv.scrollIntoView({behavior:'smooth',block:'start'})}
 reach.addEventListener('click',()=>{if(iv.hidden)openInfo(true);else{iv.hidden=true;reach.setAttribute('aria-expanded','false')}});
 document.getElementById('finfo').addEventListener('click',e=>{e.preventDefault();openInfo(true)});
-document.getElementById('nexthit').addEventListener('click',e=>{e.preventDefault();openInfo(true)});
+document.querySelectorAll('#nexthit,[data-next]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();openInfo(true)}));
 if(location.hash==='#info')openInfo(true);
 const hp=document.getElementById('hits');const hroute=()=>{const on=location.hash==='#hits';hp.classList.toggle('on',on);if(on)hp.scrollTop=0};addEventListener('hashchange',hroute);hroute();
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=document.getElementById('ferr');
