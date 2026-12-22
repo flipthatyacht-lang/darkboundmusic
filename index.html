@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 21, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 22, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,30 +282,27 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Billboard","Mariah Carey's “All I Want for Christmas Is You” claims a 24th week at No. 1 on the Hot 100","https://www.billboard.com/lists/don-toliver-mariah-carey-wham-chart-highlights-dec-19-2026/"],
-["Spotify","The Billions Club at 10: how the world listens now","https://investors.spotify.com/news/default.aspx"],
-["Sina","Zhou Shen's \"Enough\" debuts at #1 on QQ Music's daily chart","https://k.sina.com.cn/article_7879776328_1d5abd84806802ls2n.html"],
-["Apple Music","Apple Music introduces Selfie Sing","https://www.apple.com/za/newsroom/archive/apple-music/"],
-["Sina","\"Enough\" tops Tencent Music's UNI Chart within half an hour of release","https://k.sina.com.cn/article_7879776328_1d5abd84806802ls2o.html"],
-["Billboard","Don Toliver debuts at No. 1 on the Billboard 200 with 207,000 units","https://www.billboard.com/lists/don-toliver-mariah-carey-wham-chart-highlights-dec-19-2026/"],
-["Spotify","Inside the music of ‘Dune: Part Three’ with Hans Zimmer","https://investors.spotify.com/news/default.aspx"],
-["Sina","Zhou Shen's first all-English album SHEN opens with \"Enough,\" produced by Grammy winner Cirkut","https://www.sina.cn/news/detail/5378715718782541.html"],
-["Apple Music","Replay ’26 launches with a new All Time listening dashboard","https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
-["Sina","Coming Dec 29: Zhou Shen's full English album SHEN drops at midnight Beijing time","https://k.sina.com.cn/article_7879776328_1d5abd84806802lqz7.html"],
-["Billboard","Wham! and Elton John battle for the U.K. Christmas No. 1","https://www.billboard.com/music/chart-beat/uk-christmas-number-one-2026-wham-elton-john-1236410964/"],
-["Sina","QQ Music: SHEN holds six songs, with five titles still under wraps until Dec 29","https://k.sina.cn/article_7879995946_1d5af322a06801yyw2.html"],
-["Spotify","Spotify cuts about 5% of its workforce in a company reorganization","https://newsroom.spotify.com/2026-12-09/an-update-on-december-2026-organizational-changes/"],
+const news=[["Sina","Zhou Shen's \"Enough\" tops trending charts as the first single from his English album SHEN","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrve.html"],
+["Billboard","Mariah Carey's “All I Want for Christmas Is You” notches a 25th week at No. 1 on the Hot 100","https://www.billboard.com/lists/mariah-carey-hot-100-christmas-number-one-25-weeks/"],
+["Sina","Who is Cirkut? A look at the Grammy-winning producer behind Zhou Shen's \"Enough\"","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrp1.html"],
+["Spotify","YOASOBI headlines Spotify On Stage Tokyo, celebrating the sound of Japan's decade","https://newsroom.spotify.com/2026-12-21/spotify-on-stage-tokyo/"],
+["Apple Music","Apple Music releases its exclusive 2026 ‘Carols Covered’ holiday collection","https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
+["Sina","Tens of thousands of fans stay up late looping \"Enough\" on release night","https://k.sina.cn/article_7879776356_1d5abd86406801botb.html"],
+["Billboard","Olivia Rodrigo's “you seem pretty sad…” returns to No. 1 for a sixth week on the Billboard 200","https://www.billboard.com/music/chart-beat/olivia-rodrigo-6th-wk-no1-billboard200-you-seem-pretty-sad-1236410914/"],
+["Weibo","Why Zhou Shen named his first all-English album SHEN after himself","https://weibo.com/2/detail/comos:nkeyiaa2601849"],
+["Spotify","Spotify now lets you import your own audio files and play them on all your devices","https://newsroom.spotify.com/2026-12-17/local-files-import-your-audio/"],
+["Sina","\"Enough\" makes its debut on QQ Music's Peak charts","https://k.sina.cn/article_7879923021_1d5ae154d06801rwjk.html"],
+["Apple Music","Apple Music Replay 2026 arrives with year-end charts and an All Time dashboard","https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
+["Billboard","Wham!'s “Last Christmas” leads both Billboard global charts for a sixth week","https://www.billboard.com/music/chart-beat/wham-last-christmas-global-charts-six-weeks-1236411343/"],
+["Sina","What else is on SHEN? A look at the album's songs ahead of its Dec 29 release","https://k.sina.com.cn/article_7879776328_1d5abd84806802lt17.html"],
+["Spotify","Spotify editors pick the 100 best songs of 2026","https://newsroom.spotify.com/2026-12-09/best-songs-of-the-year/"],
+["Sina","Zhou Shen sings \"Enough\" in new blue-lit visuals for his English debut","https://www.sina.cn/news/detail/5378714033724361.html"],
 ["Apple Music","Olivia Dean is Apple Music’s Artist of the Year for 2026","https://www.apple.com/za/newsroom/archive/apple-music/"],
-["Sina","SHEN pre-saves open on QQ Music, Kugou and Kuwo","https://www.sina.cn/news/detail/5378558245733075.html"],
-["Billboard","Olivia Rodrigo says she wrote roughly 250 songs that will never be released","https://www.billboard.com/date/2026/12/page/7/"],
-["Sina","\"Enough\" passes 50,000 live listeners on QQ Music within minutes of release","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrx2.html"],
-["Spotify","Goo Goo Dolls’ “Iris” is the most-streamed rock song on Spotify this December","https://radiorock.com.br/en/news/most-streamed-rock-songs-spotify-december-2026"],
-["Apple Music","New ‘Carols Covered’ collection with Wyatt Flores, Lukas Graham and more","https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
-["Sina","\"Enough\" is Cirkut's first collaboration with a Chinese artist","https://k.sina.cn/article_7879848925_1d5acf3dd06801xlvi.html"],
-["Billboard","Pretty Lights, 2manyDJs and Romy join the Ultra 2027 lineup","https://www.billboard.com/date/2026/12/page/7/"],
-["Weibo","\"Enough\" out worldwide on Spotify, Apple Music, YouTube Music and KKBOX","https://weibo.com/2/detail/comos:nkexwnh2730192"],
-["Spotify","Spotify Wrapped 2026 is out","https://www.yahoo.com/entertainment/music/articles/spotify-wrapped-2026-officially-see-122528378.html"],
-["Sina","Zhou Shen announces SHEN: \"Hello, world. My name is SHEN\"","https://www.sina.cn/news/detail/5378555153744341.html"]];
+["Sina","Fans say they \"can't get enough\" of \"Enough\" after it lands on QQ Music","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrtz.html"],
+["Billboard","Billboard lists the albums with the most weeks at No. 1 in every year, 1963–2026","https://www.billboard.com/music/chart-beat/albums-most-weeks-no-1-every-year-billboard-200-1236411003/"],
+["Spotify","Spotify names its top GLOW, RADAR and EQUAL artists of 2026","https://newsroom.spotify.com/2026-12-09/2026-glow-radar-equal-top-artists/"],
+["Sina","On \"Enough,\" Zhou Shen sings of longing and keeping the ability to hope","https://www.sina.cn/news/detail/5378714195985633.html"],
+["Billboard","Olivia Rodrigo responds after Robbie Williams defends her over a song similarity","https://www.billboard.com/music/music-news/olivia-rodrigo-reacts-robbie-williams-defending-song-similar-1236411109/"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
