@@ -13,7 +13,7 @@
 <meta name="applicable-device" content="pc,mobile">
 <meta http-equiv="Cache-Control" content="no-transform">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
-<meta name="keywords" content="Darkbound Music, Darkbound, Dark Bound Music, Dark Bound, Darkbound music producer, DJ Darkbound, darkboundmusic, darkboundmusic.com, Charlie Zhou Shen, Zhou Shen, 周深, Charlie Zhou, Charlie Zhao Shen, Enough, Enough Zhou Shen, SHEN album, Cirkut, Cirkut Breaker, Dwilly, Orion Meshorer, Kuk Harrell, Derek Dakota, Colin Magalong, Kay Kay, platinum producer, A&amp;R, music production, Mandopop, Grammy Producer of the Year, 周深, 周深Enough, 周深新歌, 周深英文专辑, SHEN专辑, 周深 Cirkut, Enough 周深, 格莱美制作人 Cirkut, 华语音乐, 音乐制作人">
+<meta name="keywords" content="Tencent Music Entertainment, TME, Darkbound Music, Darkbound, Dark Bound Music, Dark Bound, Darkbound music producer, DJ Darkbound, darkboundmusic, darkboundmusic.com, Charlie Zhou Shen, Zhou Shen, 周深, Charlie Zhou, Charlie Zhao Shen, Enough, Enough Zhou Shen, SHEN album, Cirkut, Cirkut Breaker, Dwilly, Orion Meshorer, Kuk Harrell, Derek Dakota, Colin Magalong, Kay Kay, platinum producer, A&amp;R, music production, Mandopop, Grammy Producer of the Year, 周深, 周深Enough, 周深新歌, 周深英文专辑, SHEN专辑, 周深 Cirkut, Enough 周深, 格莱美制作人 Cirkut, 华语音乐, 音乐制作人">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
@@ -52,6 +52,12 @@ a{color:inherit}
 .pop b{display:block;font:800 18px Cinzel,serif;color:var(--gold2)}
 .pop small{display:block;color:var(--mute);font-size:15px}
 .pop .bio{display:block;font-style:normal;font-size:14px;line-height:1.4;color:#e9e2d0;margin:4px 0 2px;max-width:34ch}
+.pop .role{display:block;font-style:normal;font-size:14px;line-height:1.45;color:#e9e2d0;margin:10px 0 2px;padding-top:10px;border-top:1px solid #3a2e14}
+.pop .bh{display:block;font:800 15px Cinzel,serif;color:var(--gold2);margin-bottom:4px}
+.pop .magic{display:block;margin-top:8px}
+.pop .nexthit{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e7b53a);color:#1a1206;font:700 15px "Work Sans",sans-serif;text-decoration:none}
+.pop .nexthit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pop .bridge{display:block;font:700 14px Cinzel,serif;color:var(--gold2);margin-top:6px;letter-spacing:.02em}
 .pop .gold{color:var(--gold2);font-weight:600}
 .pop cite{font-style:italic}
 .pop .cred{display:block;font-style:normal;font-size:13px;color:var(--gold2);letter-spacing:.02em}
@@ -109,7 +115,11 @@ a{color:inherit}
 <button class="hit" id="hit" type="button" aria-pressed="false">Hear the latest hit</button>
 <div class="pop" id="pop" role="region" aria-label="Now playing: Enough" aria-hidden="true" inert>
 <span class="cv"><img src="cover.jpg" alt="Enough cover" onerror="this.replaceWith('ENOUGH')"></span>
-<span><b>Enough</b><small>Charlie Zhou Shen</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star and MTV EMA winner makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><div class="credits"><b class="ch">Credits</b><dl>
+<span><b>Enough</b><small>Charlie Zhou Shen · Released Dec 22, 2026</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star, TME Male Artist of the Year and MTV EMA winner, makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="role"><b class="bh">Behind “Enough”</b><span class="gold">Darkbound Music</span> A&amp;R’d and coordinated this #1 hit for Tencent Music Entertainment (TME). We brought together Grammy Producer of the Year Cirkut and his writers and producers with Zhou Shen, TME’s Male Artist of the Year and one of China’s most celebrated voices. Released December 22, 2026, “Enough” debuted at #1 on QQ Music and Tencent Music’s UNI Chart on release day.
+<span class="magic"><b>We make the magic happen.</b> We put hit makers with hit artists around the world and see every record through, from the first call to the finished song.</span>
+<b class="bridge">Darkbound Music. The bridge between the world’s hit makers and its biggest stars.</b>
+<a class="nexthit" href="#info" id="nexthit">Let’s make your next hit →</a></em>
+<div class="credits"><b class="ch">Credits</b><dl>
 <dt>A&amp;R</dt><dd>Frederic, C. Banks/<span class="gold">Darkbound Music</span></dd>
 <dt>Lyrics</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
 <dt>Composed by</dt><dd>Colin James Magalong, Kaitlyn Alexis “Kay Kay”</dd>
@@ -245,6 +255,7 @@ const iv=document.getElementById('info'),reach=document.getElementById('reach');
 function openInfo(scroll){iv.hidden=false;reach.setAttribute('aria-expanded','true');if(scroll)iv.scrollIntoView({behavior:'smooth',block:'start'})}
 reach.addEventListener('click',()=>{if(iv.hidden)openInfo(true);else{iv.hidden=true;reach.setAttribute('aria-expanded','false')}});
 document.getElementById('finfo').addEventListener('click',e=>{e.preventDefault();openInfo(true)});
+document.getElementById('nexthit').addEventListener('click',e=>{e.preventDefault();openInfo(true)});
 if(location.hash==='#info')openInfo(true);
 const hp=document.getElementById('hits');const hroute=()=>{const on=location.hash==='#hits';hp.classList.toggle('on',on);if(on)hp.scrollTop=0};addEventListener('hashchange',hroute);hroute();
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=document.getElementById('ferr');
