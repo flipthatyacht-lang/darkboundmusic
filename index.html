@@ -70,6 +70,15 @@ a{color:inherit}
 .pop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (min-width:1100px){.pop{top:84px!important;max-height:calc(100vh - 100px)!important}#pop .role{display:none}.popL{left:clamp(12px,3vw,40px);right:auto;transform:translateX(-130%)}.popL .role{border-top:0;margin-top:0;padding-top:0}.pop{width:min(380px,calc((100vw - min(92vw,76vh,820px))/2 - 24px));max-width:380px;padding:14px;flex-direction:column;align-items:stretch}.pop .cv{width:72px;height:72px}.credits dl{grid-template-columns:1fr;gap:0}.credits dt{margin-top:5px;font-size:15px}.credits dd{font-size:16px}}
 @media (max-width:1099px){.popL{display:none!important}.pop{position:static;transform:none;opacity:1;display:none;margin:18px auto 0;max-width:min(92vw,520px);max-height:none}.pop.on{display:flex}}
+.popC{position:fixed;right:clamp(12px,3vw,40px);bottom:24px;z-index:15;transform:translateX(130%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2) .15s,opacity .4s .15s;padding:10px;border-radius:18px;background:#0c0904;border:1.5px solid var(--gold);box-shadow:0 0 40px rgba(231,181,58,.3)}
+.popC.on{transform:none;opacity:1}
+.popC a{display:block;text-decoration:none;border-radius:10px}
+.popC img{display:block;width:clamp(170px,26vh,240px);height:auto;aspect-ratio:1;border-radius:10px;transition:transform .3s,box-shadow .3s}
+.popC a:hover img{transform:scale(1.03);box-shadow:0 0 24px rgba(30,215,96,.45)}
+.popC .lsp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;font:700 17px "Work Sans",sans-serif;color:#1ed760}
+.popC a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (min-width:1100px){#pop{max-height:calc(100vh - 84px - clamp(170px,26vh,240px) - 110px)!important}}
+@media (max-width:1099px){.popC{position:static;transform:none;opacity:1;display:none;width:max-content;margin:18px auto 0}.popC.on{display:block}.popC img{width:min(70vw,300px)}}
 .latest{width:min(94vw,980px);margin:56px auto 0;text-align:left}
 .latest h2{font:800 clamp(32px,5vw,56px)/1.1 Cinzel,serif;color:var(--gold2);margin:0 0 16px;text-align:center}
 .lcard{display:grid;grid-template-columns:minmax(140px,260px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;padding:clamp(20px,4vw,44px);border:1.5px solid var(--gold);border-radius:18px;background:#0c0904}
@@ -145,8 +154,8 @@ a{color:inherit}
 <span class="magic"><b>We make the magic happen.</b> We put hit makers with hit artists around the world and see every record through, from the first call to the finished song.</span>
 <b class="bridge">Darkbound Music. The bridge between the world’s hit makers and its biggest stars.</b>
 <a class="nexthit" href="#info" data-next="1">Let’s make your next hit →</a></em></div>
+<div class="popC" id="popC" role="region" aria-label="Enough single cover" aria-hidden="true" inert><a href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener" aria-label="Listen to Enough on Spotify"><img src="single.jpg" width="640" height="640" alt="Enough single cover, Zhou Shen" decoding="async"><span class="lsp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1M7 12.3c3-.8 6.6-.5 9.3 1M7.6 15.1c2.4-.6 5.1-.4 7.2.8" stroke="#000" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>Listen on Spotify</span></a></div>
 <div class="pop" id="pop" role="region" aria-label="Now playing: Enough" aria-hidden="true" inert>
-<span class="cv"><img src="cover.jpg" alt="Enough cover" onerror="this.replaceWith('ENOUGH')"></span>
 <span><b>Enough</b><small>Charlie Zhou Shen · Released Dec 22, 2026</small><em class="bio">One of China's most celebrated voices, the bel canto–trained star, TME Male Artist of the Year and MTV EMA winner, makes his English-language debut with "Enough," the first single from his first all-English album, <cite>SHEN</cite>, produced by Grammy Producer of the Year Cirkut.</em><em class="role"><b class="bh">Behind “Enough”</b><span class="gold">Darkbound Music</span> A&amp;R’d and coordinated this #1 hit for Tencent Music Entertainment (TME). We brought together Grammy Producer of the Year Cirkut and his writers and producers with Zhou Shen, TME’s Male Artist of the Year and one of China’s most celebrated voices. Released December 22, 2026, “Enough” debuted at #1 on QQ Music and Tencent Music’s UNI Chart on release day.
 <span class="magic"><b>We make the magic happen.</b> We put hit makers with hit artists around the world and see every record through, from the first call to the finished song.</span>
 <b class="bridge">Darkbound Music. The bridge between the world’s hit makers and its biggest stars.</b>
@@ -160,8 +169,7 @@ a{color:inherit}
 <dt>Vocal production</dt><dd>Kuk Harrell</dd>
 <dt>Mixed by</dt><dd>Derek Dakota</dd>
 <dt>Mastered by</dt><dd>Derek Dakota</dd>
-</dl></div>
-<a class="sp" href="https://open.spotify.com/track/6KWyejfVmbjzbH6EeR9AcM" target="_blank" rel="noopener">Listen on Spotify ›</a></span></div>
+</dl></div></span></div>
 <audio id="song" preload="none" src="enough.mp3"></audio>
 <button class="btn alt" id="reach" type="button" aria-expanded="false" aria-controls="info">Get in touch</button>
 <section id="info" class="panel" aria-label="Get in touch" hidden>
@@ -306,7 +314,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
 const PARK=-30,EDGE=-14;let dropT,playing=false;
 const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
-const popL=document.getElementById('popL');const showPop=on=>{[pop,popL].forEach(el=>{el.classList.toggle('on',on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true');el.inert=!on})};
+const popL=document.getElementById('popL');const popC=document.getElementById('popC');const showPop=on=>{[popC,pop,popL].forEach(el=>{el.classList.toggle('on',on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true');el.inert=!on})};
 function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
 hit.addEventListener('click',()=>{
  if(playing){stop();return}
