@@ -77,7 +77,7 @@ a{color:inherit}
 .popC a:hover img{transform:scale(1.03);box-shadow:0 0 24px rgba(30,215,96,.45)}
 .popC .lsp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;font:700 17px "Work Sans",sans-serif;color:#1ed760}
 .popC a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media (min-width:1100px){#pop{max-height:calc(100vh - 84px - clamp(170px,26vh,240px) - 110px)!important}}
+@media (min-width:1100px){.popC{right:auto;left:clamp(12px,3vw,40px);bottom:auto;top:560px;transform:translateX(-130%)}.popC.on{transform:none}}
 @media (max-width:1099px){.popC{position:static;transform:none;opacity:1;display:none;width:max-content;margin:18px auto 0}.popC.on{display:block}.popC img{width:min(70vw,300px)}}
 .latest{width:min(94vw,980px);margin:56px auto 0;text-align:left}
 .latest h2{font:800 clamp(32px,5vw,56px)/1.1 Cinzel,serif;color:var(--gold2);margin:0 0 16px;text-align:center}
@@ -314,7 +314,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const pop=document.getElementById('pop'),disc=document.querySelector('.disc'),hit=document.getElementById('hit'),song=document.getElementById('song'),arm=document.querySelector('.arm');
 const PARK=-30,EDGE=-14;let dropT,playing=false;
 const setArm=(deg,lift)=>{arm.style.setProperty('--a',deg+'deg');arm.style.setProperty('--lift',lift)};
-const popL=document.getElementById('popL');const popC=document.getElementById('popC');const showPop=on=>{[popC,pop,popL].forEach(el=>{el.classList.toggle('on',on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true');el.inert=!on})};
+const popL=document.getElementById('popL');const popC=document.getElementById('popC');const placeC=()=>{const im=popC.querySelector('img');if(innerWidth<1100){popC.style.top='';im.style.width='';return}const t=popL.getBoundingClientRect().bottom+14;popC.style.top=t+'px';im.style.width=Math.max(130,Math.min(240,innerHeight-t-24-78))+'px'};addEventListener('resize',placeC);const showPop=on=>{placeC();[popC,pop,popL].forEach(el=>{el.classList.toggle('on',on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true');el.inert=!on})};
 function stop(){playing=false;clearTimeout(dropT);song.pause();arm.classList.remove('track');setArm(PARK,1.025);showPop(false);hit.setAttribute('aria-pressed','false');hit.textContent='Hear the latest hit'}
 hit.addEventListener('click',()=>{
  if(playing){stop();return}
