@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 22, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 23, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,27 +282,28 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Sina","Zhou Shen's \"Enough\" tops trending charts as the first single from his English album SHEN","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrve.html"],
-["Billboard","Mariah Carey's “All I Want for Christmas Is You” notches a 25th week at No. 1 on the Hot 100","https://www.billboard.com/lists/mariah-carey-hot-100-christmas-number-one-25-weeks/"],
-["Sina","Who is Cirkut? A look at the Grammy-winning producer behind Zhou Shen's \"Enough\"","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrp1.html"],
-["Spotify","YOASOBI headlines Spotify On Stage Tokyo, celebrating the sound of Japan's decade","https://newsroom.spotify.com/2026-12-21/spotify-on-stage-tokyo/"],
-["Apple Music","Apple Music releases its exclusive 2026 ‘Carols Covered’ holiday collection","https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
-["Sina","Tens of thousands of fans stay up late looping \"Enough\" on release night","https://k.sina.cn/article_7879776356_1d5abd86406801botb.html"],
-["Billboard","Olivia Rodrigo's “you seem pretty sad…” returns to No. 1 for a sixth week on the Billboard 200","https://www.billboard.com/music/chart-beat/olivia-rodrigo-6th-wk-no1-billboard200-you-seem-pretty-sad-1236410914/"],
-["Weibo","Why Zhou Shen named his first all-English album SHEN after himself","https://weibo.com/2/detail/comos:nkeyiaa2601849"],
-["Spotify","Spotify now lets you import your own audio files and play them on all your devices","https://newsroom.spotify.com/2026-12-17/local-files-import-your-audio/"],
-["Sina","\"Enough\" makes its debut on QQ Music's Peak charts","https://k.sina.cn/article_7879923021_1d5ae154d06801rwjk.html"],
-["Apple Music","Apple Music Replay 2026 arrives with year-end charts and an All Time dashboard","https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
-["Billboard","Wham!'s “Last Christmas” leads both Billboard global charts for a sixth week","https://www.billboard.com/music/chart-beat/wham-last-christmas-global-charts-six-weeks-1236411343/"],
-["Sina","What else is on SHEN? A look at the album's songs ahead of its Dec 29 release","https://k.sina.com.cn/article_7879776328_1d5abd84806802lt17.html"],
-["Spotify","Spotify editors pick the 100 best songs of 2026","https://newsroom.spotify.com/2026-12-09/best-songs-of-the-year/"],
-["Sina","Zhou Shen sings \"Enough\" in new blue-lit visuals for his English debut","https://www.sina.cn/news/detail/5378714033724361.html"],
-["Apple Music","Olivia Dean is Apple Music’s Artist of the Year for 2026","https://www.apple.com/za/newsroom/archive/apple-music/"],
-["Sina","Fans say they \"can't get enough\" of \"Enough\" after it lands on QQ Music","https://k.sina.com.cn/article_7879776328_1d5abd84806802lrtz.html"],
-["Billboard","Billboard lists the albums with the most weeks at No. 1 in every year, 1963–2026","https://www.billboard.com/music/chart-beat/albums-most-weeks-no-1-every-year-billboard-200-1236411003/"],
-["Spotify","Spotify names its top GLOW, RADAR and EQUAL artists of 2026","https://newsroom.spotify.com/2026-12-09/2026-glow-radar-equal-top-artists/"],
-["Sina","On \"Enough,\" Zhou Shen sings of longing and keeping the ability to hope","https://www.sina.cn/news/detail/5378714195985633.html"],
-["Billboard","Olivia Rodrigo responds after Robbie Williams defends her over a song similarity","https://www.billboard.com/music/music-news/olivia-rodrigo-reacts-robbie-williams-defending-song-similar-1236411109/"]];
+const news=[["Sina", "Zhou Shen's English single \"Enough\" tops charts on release day", "https://k.sina.com.cn/article_7879776328_1d5abd84806802ls2n.html"],
+["Billboard", "Mariah Carey's Christmas classic hits 25 weeks at No. 1 as holiday songs fill the top 29", "https://www.wgni.com/2026/12/22/mariah-carey-extends-hot-100-record-as-christmas-songs-claim-top-29-spots/"],
+["Spotify", "The biggest surprises of Spotify Wrapped 2026, from Bad Bunny to Djo", "https://www.thepinknews.com/2026/12/23/spotify-wrapped-2026-highlights/"],
+["Sina", "\"Enough\" tops charts in several regions ahead of the SHEN album", "https://k.sina.cn/article_7879776328_1d5abd84806802lvsh.html"],
+["Apple Music", "Apple Music Replay 2026 reveals the year's most-streamed songs and top Shazams", "https://www.justjared.com/2026/11/30/apple-music-replay-2026-results-most-streamed-songs-artists/"],
+["Billboard", "Don Toliver's “Nitrous” hits No. 1 on the Billboard 200 as holiday albums surge", "https://variety.com/2026/music/news/don-toliver-nitrous-billboard-tops-chart-1236973587/"],
+["Sina", "Real-time listeners for Zhou Shen's \"Enough\" soar on QQ Music", "https://k.sina.com.cn/article_7879776328_1d5abd84806802ls5x.html"],
+["Spotify", "Bad Bunny is Spotify's most-streamed artist for a record fifth year", "https://www.musicbusinessworldwide.com/spotify-wrapped-2026-bad-bunny-is-the-platforms-most-streamed-artist-globally-for-a-record-fifth-time-with-over-19-5bn-streams/"],
+["Apple Music", "Apple Music releases its exclusive 2026 ‘Carols Covered’ holiday collection", "https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
+["Weibo", "Zhou Shen's first all-English album SHEN is coming; lead song \"Enough\" is out now", "https://weibo.com/2/detail/5378938378915212"],
+["Billboard", "Watch the Billboard Hot 100 top 10 countdown for the chart dated Dec. 26, 2026", "https://www.billboard.com/video/billboard-hot-100-top-10-countdown-december-26-2026/"],
+["Spotify", "YOASOBI headlines Spotify On Stage Tokyo, celebrating the sound of Japan's decade", "https://newsroom.spotify.com/2026-12-21/spotify-on-stage-tokyo/"],
+["Sina", "Listeners react to \"Enough\" as comments and chart snapshots pour in", "https://k.sina.cn/article_7879995944_1d5af322806803b3lt.html"],
+["Apple Music", "Olivia Dean is Apple Music’s Artist of the Year for 2026", "https://www.apple.com/za/newsroom/archive/apple-music/"],
+["Billboard", "Wham!'s “Last Christmas” leads both Billboard global charts for a sixth week", "https://www.billboard.com/music/chart-beat/wham-last-christmas-global-charts-six-weeks-1236411343/"],
+["Sina", "Zhou Shen's full English album SHEN is set for release on Dec 29", "https://k.sina.cn/article_7879995944_1d5af322806803bf02.html"],
+["Spotify", "Spotify's editors say 2026 belonged to niches, not one shared mainstream", "https://ppc.land/spotifys-editors-say-2026-belonged-to-niches-not-one-shared-mainstream/"],
+["Apple Music", "Apple Music Replay 2026 adds a new All Time listening dashboard", "https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
+["Sina", "Where to hear SHEN: \"Enough\" streams on Spotify, Apple Music and YouTube Music", "https://k.sina.cn/article_7879776356_1d5abd86406801bozq.html"],
+["Billboard", "Nat King Cole's “The Christmas Song” album climbs to No. 5 on the Billboard 200", "https://aceshowbiz.com/news/view/00264205.html"],
+["QQ Music", "Zhou Shen's \"Enough\" is now streaming on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"],
+["Spotify", "Spotify now lets you import your own audio files and play them on all your devices", "https://newsroom.spotify.com/2026-12-17/local-files-import-your-audio/"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
