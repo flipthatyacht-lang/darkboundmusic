@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 23, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 24, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,28 +282,29 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Sina", "Zhou Shen's English single \"Enough\" tops charts on release day", "https://k.sina.com.cn/article_7879776328_1d5abd84806802ls2n.html"],
-["Billboard", "Mariah Carey's Christmas classic hits 25 weeks at No. 1 as holiday songs fill the top 29", "https://www.wgni.com/2026/12/22/mariah-carey-extends-hot-100-record-as-christmas-songs-claim-top-29-spots/"],
-["Spotify", "The biggest surprises of Spotify Wrapped 2026, from Bad Bunny to Djo", "https://www.thepinknews.com/2026/12/23/spotify-wrapped-2026-highlights/"],
-["Sina", "\"Enough\" tops charts in several regions ahead of the SHEN album", "https://k.sina.cn/article_7879776328_1d5abd84806802lvsh.html"],
-["Apple Music", "Apple Music Replay 2026 reveals the year's most-streamed songs and top Shazams", "https://www.justjared.com/2026/11/30/apple-music-replay-2026-results-most-streamed-songs-artists/"],
-["Billboard", "Don Toliver's “Nitrous” hits No. 1 on the Billboard 200 as holiday albums surge", "https://variety.com/2026/music/news/don-toliver-nitrous-billboard-tops-chart-1236973587/"],
-["Sina", "Real-time listeners for Zhou Shen's \"Enough\" soar on QQ Music", "https://k.sina.com.cn/article_7879776328_1d5abd84806802ls5x.html"],
-["Spotify", "Bad Bunny is Spotify's most-streamed artist for a record fifth year", "https://www.musicbusinessworldwide.com/spotify-wrapped-2026-bad-bunny-is-the-platforms-most-streamed-artist-globally-for-a-record-fifth-time-with-over-19-5bn-streams/"],
-["Apple Music", "Apple Music releases its exclusive 2026 ‘Carols Covered’ holiday collection", "https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
-["Weibo", "Zhou Shen's first all-English album SHEN is coming; lead song \"Enough\" is out now", "https://weibo.com/2/detail/5378938378915212"],
-["Billboard", "Watch the Billboard Hot 100 top 10 countdown for the chart dated Dec. 26, 2026", "https://www.billboard.com/video/billboard-hot-100-top-10-countdown-december-26-2026/"],
-["Spotify", "YOASOBI headlines Spotify On Stage Tokyo, celebrating the sound of Japan's decade", "https://newsroom.spotify.com/2026-12-21/spotify-on-stage-tokyo/"],
-["Sina", "Listeners react to \"Enough\" as comments and chart snapshots pour in", "https://k.sina.cn/article_7879995944_1d5af322806803b3lt.html"],
-["Apple Music", "Olivia Dean is Apple Music’s Artist of the Year for 2026", "https://www.apple.com/za/newsroom/archive/apple-music/"],
-["Billboard", "Wham!'s “Last Christmas” leads both Billboard global charts for a sixth week", "https://www.billboard.com/music/chart-beat/wham-last-christmas-global-charts-six-weeks-1236411343/"],
-["Sina", "Zhou Shen's full English album SHEN is set for release on Dec 29", "https://k.sina.cn/article_7879995944_1d5af322806803bf02.html"],
-["Spotify", "Spotify's editors say 2026 belonged to niches, not one shared mainstream", "https://ppc.land/spotifys-editors-say-2026-belonged-to-niches-not-one-shared-mainstream/"],
-["Apple Music", "Apple Music Replay 2026 adds a new All Time listening dashboard", "https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
-["Sina", "Where to hear SHEN: \"Enough\" streams on Spotify, Apple Music and YouTube Music", "https://k.sina.cn/article_7879776356_1d5abd86406801bozq.html"],
-["Billboard", "Nat King Cole's “The Christmas Song” album climbs to No. 5 on the Billboard 200", "https://aceshowbiz.com/news/view/00264205.html"],
-["QQ Music", "Zhou Shen's \"Enough\" is now streaming on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"],
-["Spotify", "Spotify now lets you import your own audio files and play them on all your devices", "https://newsroom.spotify.com/2026-12-17/local-files-import-your-audio/"]];
+const news=[["Sina", "Zhou Shen's \"Enough\" passes 5.5 million plays and tops charts in nine regions", "https://www.sina.cn/news/detail/5379335383158205.html"],
+["Billboard", "Mariah Carey leads a Hot 100 where holiday songs hold the entire top 29", "https://www.thehypemagazine.com/2026/12/23/mariah-carey-sits-on-top-of-a-hot-100-where-holiday-songs-just-took-the-whole-top-29/"],
+["Spotify", "Thousands report a Spotify outage across several regions ahead of Christmas", "https://www.digit.in/news/general/spotify-down-thousands-of-users-report-outage-across-multiple-regions-ahead-of-christmas.html"],
+["Sina", "\"Enough\" hits No. 1 in six markets worldwide", "https://www.sina.cn/news/detail/5379425845380887.html"],
+["Apple Music", "Apple Music introduces Selfie Sing for recording sing-along videos", "https://www.apple.com/newsroom/2026/12/apple-music-introduces-selfie-sing/"],
+["QQ Music", "Zhou Shen's \"Enough\" is streaming now on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"],
+["Billboard", "Ye and Bianca Censori host star-studded vow renewal with Travis Scott and more", "https://www.billboard.com/music/rb-hip-hop/kanye-west-bianca-censori-vow-renewal-ceremony-star-studded-1236411949/"],
+["Sina", "Zhou Shen's full English album SHEN is due out Dec 29", "https://k.sina.com.cn/article_7879776328_1d5abd84806802lrp2.html"],
+["Spotify", "Spotify caps personal audio imports at 10 hours free, 100 hours on Premium", "https://ppc.land/spotify-caps-personal-audio-imports-at-10-hours-free-100-hours-premium/"],
+["Sina", "\"Enough\" climbs to No. 24 on the US iTunes chart", "https://www.sina.cn/news/detail/5379364076132925.html"],
+["Apple Music", "How to keep Christmas songs out of your Apple Music Replay", "https://www.macrumors.com/2026/12/24/keep-christmas-songs-out-of-replay/"],
+["Weibo", "Fans say they can't get enough of Zhou Shen's English single \"Enough\"", "https://weibo.com/2/detail/comos:nkexsek2793936"],
+["Billboard", "Taylor Swift's The Life of a Showgirl reaches double-digit weeks at No. 1", "https://www.billboard.com/wp-content/uploads/2025/12/december-22-2026-billboard-bulletin.pdf"],
+["Spotify", "Spotify Wrapped 2026 names the year's top artists, songs and albums", "https://newsroom.spotify.com/2026-12-02/2026-wrapped-top-artists-songs-albums-podcasts-audiobooks/"],
+["Sina", "Zhou Shen's \"Enough\" takes No. 3 on Canada's iTunes chart", "https://www.sina.cn/news/detail/5379361621410114.html"],
+["Apple Music", "Apple Music releases its exclusive 2026 'Carols Covered' collection", "https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
+["Sina", "How \"Enough\" performed on QQ Music's Peak charts after release", "https://k.sina.cn/article_7879776356_1d5abd86406801bpdx.html"],
+["Billboard", "Stella Lefty says traditional country music will shape her next album", "https://www.billboard.com/music/country/stella-lefty-new-album-traditional-country-music-influence-1236412560/"],
+["Spotify", "Spotify cuts around 400 jobs, about 5% of its global workforce", "https://www.musicbusinessworldwide.com/spotify-cuts-around-400-jobs-approximately-5-of-its-global-workforce/"],
+["Sina", "\"Enough\" debuts at No. 53 on the worldwide iTunes chart on day one", "https://www.sina.cn/news/detail/5379355641121480.html"],
+["Apple Music", "Apple Music Replay 2026 launches with a new All Time listening dashboard", "https://www.edmtunes.com/2026/12/01/apple-music-replay-2026/"],
+["Sina", "Zhou Shen's English single carves out a spot among Christmas playlists", "https://www.sina.cn/news/detail/5379326309830250.html"],
+["Billboard", "Latin Christmas songs for 2026: Thalia, Chino Pacas, Ryan Castro and more", "https://www.billboard.com/lists/latin-christmas-songs-albums-2026-chino-pacas-ryan-castro"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
