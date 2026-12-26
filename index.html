@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 25, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 26, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,27 +282,26 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Sina", "Zhou Shen's \"Enough\" rises to No. 33 on the worldwide iTunes chart amid holiday hits", "https://www.sina.cn/news/detail/5379567037972749.html"],
-["Billboard", "Olivia Rodrigo's latest album returns to No. 1 on the Billboard 200 for a 6th week", "https://www.billboard.com/music/chart-beat/olivia-rodrigo-6th-wk-no1-billboard200-you-seem-pretty-sad-1236410914/"],
-["Weibo", "Zhou Shen's English single \"Enough\" wins iTunes No. 1 in multiple regions", "https://weibo.com/2/detail/5379402088056578"],
-["Spotify", "Spotify hit by its second December outage on Christmas Eve", "https://rollingout.com/2026/12/24/spotify-outage-christmas-eve-what-to-do/"],
-["Apple Music", "How to keep Christmas songs out of your Apple Music Replay", "https://www.macrumors.com/2026/12/24/keep-christmas-songs-out-of-replay/"],
-["Sina", "\"Enough\" tops the iTunes chart in six markets worldwide", "https://www.sina.cn/news/detail/5379425845380887.html"],
-["Billboard", "Olivia Rodrigo, Mariah Carey and Bobby Helms lead this week's chart highlights", "https://www.billboard.com/lists/olivia-rodrigo-mariah-carey-chart-highlights-dec-26-2026/"],
-["Sina", "Zhou Shen's \"Enough\" logs 2.5 million plays within 12 hours of release", "https://www.sina.cn/news/detail/5379070910010241.html"],
-["Spotify", "Wham!'s \"Last Christmas\" is Spotify's most-streamed holiday song of 2026", "https://www.thatericalper.com/2026/12/24/whams-last-christmas-tops-spotifys-most-streamed-holiday-songs-of-2026/"],
-["Weibo", "Zhou Shen's all-English album SHEN arrives in full on Dec 29", "https://weibo.com/2/detail/comos:nkfciem6763974"],
+const news=[["Billboard", "Noah Kahan's 'Live From the Great Divide' makes a chart-topping debut", "https://billboard.com/music/chart-beat/noah-kahan-live-from-the-great-divide-no-1-billboard-chart-1236413441"],
+["Spotify", "Olivia Rodrigo's \"take me home (4 christmas)\" sets a Spotify record on Christmas Eve", "https://dailytimes.com.pk/1601817/olivia-rodrigos-christmas-song-sets-new-spotify-record/"],
+["Sina", "Zhou Shen's \"Enough\" enters iTunes charts in Ireland (No. 52) and the UK (No. 74)", "https://3g.sina.com.cn/news/detail/5379639582131722.html"],
 ["Apple Music", "Apple Music introduces Selfie Sing for recording sing-along videos", "https://www.apple.com/newsroom/2026/12/apple-music-introduces-selfie-sing/"],
-["Billboard", "Billboard rounds up 2026's Halloween and Christmas hits on the Hot 100", "https://www.billboard.com/music/chart-beat/halloween-christmas-hits-hot-100-2026-michael-jackson-mariah-1236378420/"],
-["Sina", "\"Enough\" passes 5.5 million plays and reaches No. 1 in nine regions", "https://www.sina.cn/news/detail/5379335383158205.html"],
-["Spotify", "Spotify cuts around 400 jobs, about 5% of its global workforce", "https://www.musicbusinessworldwide.com/spotify-cuts-around-400-jobs-approximately-5-of-its-global-workforce/"],
+["Sina", "\"Enough\" hits No. 1 on the US iTunes pop chart and No. 29 overall", "https://www.sina.cn/news/detail/5379243435623415.html"],
+["Billboard", "Mariah Carey's \"All I Want for Christmas Is You\" logs a 25th week at No. 1 on the Hot 100", "https://www.billboard.com/lists/mariah-carey-hot-100-christmas-number-one-25-weeks/"],
+["Spotify", "Wham!'s \"Last Christmas\" is Spotify's most-streamed holiday song of 2026", "https://themusicuniverse.com/whams-last-christmas-named-spotifys-2026-top-streamed-holiday-song/"],
+["Sina", "Zhou Shen's \"Enough\" climbs to No. 3 on iTunes in Canada", "https://www.sina.cn/news/detail/5379356252966634.html"],
+["Apple Music", "How to keep Christmas songs out of your Apple Music Replay", "https://www.macrumors.com/2026/12/24/keep-christmas-songs-out-of-replay/"],
+["Weibo", "Zhou Shen's all-English album SHEN arrives in full on Dec 29", "https://weibo.com/2/detail/comos:nkfciem6763974"],
+["Billboard", "Olivia Rodrigo's latest album returns to No. 1 on the Billboard 200 for a 6th week", "https://www.billboard.com/music/chart-beat/olivia-rodrigo-6th-wk-no1-billboard200-you-seem-pretty-sad-1236410914/"],
+["Spotify", "Spotify hit by its second December outage on Christmas Eve", "https://rollingout.com/2026/12/24/spotify-outage-christmas-eve-what-to-do/"],
+["Sina", "Zhou Shen's \"Enough\" rises to No. 33 on the worldwide iTunes chart amid holiday hits", "https://www.sina.cn/news/detail/5379567037972749.html"],
+["Apple Music", "Tesla's 2026 holiday update brings an Apple Music upgrade", "https://www.iphoneincanada.ca/2026/12/09/tesla-christmas-update-apple-music-favourites/"],
+["Sina", "\"Enough\" tops Tencent Music's UNI chart with a 96.57 score", "https://www.sina.cn/news/detail/5378900834127856.html"],
+["Billboard", "Billboard looks back at Frankie Valli's No. 1 hit \"Grease\"", "https://billboard.com/music/chart-beat/frankie-valli-grease-forever-number-one-1236413446"],
+["Spotify", "Spotify's editors say 2026 belonged to niches, not one shared mainstream", "https://ppc.land/spotifys-editors-say-2026-belonged-to-niches-not-one-shared-mainstream/"],
 ["QQ Music", "Zhou Shen's \"Enough\" is streaming now on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"],
 ["Apple Music", "Apple Music releases its exclusive 2026 'Carols Covered' collection", "https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
-["Sina", "\"Hello world, my name is SHEN\": Zhou Shen unveils his English album's visuals", "https://www.sina.cn/news/detail/5378511280014012.html"],
-["Billboard", "Watch the Billboard Hot 100 Top 10 countdown for the chart dated Dec. 26", "https://www.billboard.com/video/billboard-hot-100-top-10-countdown-december-26-2026/"],
-["Spotify", "Spotify caps personal audio imports at 10 hours free, 100 hours on Premium", "https://ppc.land/spotify-caps-personal-audio-imports-at-10-hours-free-100-hours-premium/"],
-["Sina", "Zhou Shen's new English song tops charts in several countries", "https://www.sina.cn/news/detail/5379328738328654.html"],
-["Apple Music", "Apple Music Replay 2026 launches with a new All Time listening dashboard", "https://www.edmtunes.com/2026/12/01/apple-music-replay-2026/"]];
+["Sina", "\"Enough\" passes 5.5 million plays and reaches No. 1 in nine regions", "https://www.sina.cn/news/detail/5379335383158205.html"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
