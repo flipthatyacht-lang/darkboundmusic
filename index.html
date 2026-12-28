@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 27, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 28, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,27 +282,29 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Billboard", "Olivia Rodrigo and Mariah Carey lead this week's Billboard chart highlights", "https://www.billboard.com/lists/olivia-rodrigo-mariah-carey-chart-highlights-dec-26-2026/"],
-["Sina", "Zhou Shen releases \"Edge of the Knife,\" the second single from his album SHEN", "https://www.sina.cn/news/detail/5380163659629557.html"],
+const news=[["Billboard", "Bing Crosby hits No. 1 on the Billboard 200 for the first time since 1958", "https://billboard.com/lists/bing-crosby-first-number-one-album-since-1958-billboard-200/11-holiday-albums-have-hit-no-1-on-the-billboard-200/"],
+["Weibo", "Both of Zhou Shen's SHEN songs pass 1 million first-day plays and win iTunes No. 1s", "https://weibo.com/2/detail/5380478160867585"],
 ["Spotify", "Wham!'s \"Last Christmas\" ends Mariah Carey's nine-year Christmas Eve run on Spotify", "https://thegreensocial.com/music/wham-last-christmas-mariah-carey-spotify-christmas-eve/"],
 ["Apple Music", "Apple Music sets a New Year's Eve livestream with Soulection's Joe Kay", "https://www.thatericalper.com/2026/12/16/soulections-joe-kay-anastazja-and-annabelle-kline-headline-apple-musics-new-years-eve-livestream/"],
-["Weibo", "Zhou Shen's \"Edge of the Knife\" arrives as his singles chart in several countries", "https://weibo.com/2/detail/5380393880522740"],
-["Billboard", "JISOO announces the title and release date of her debut solo album", "https://billboard.com/music/pop/jisoo-blur-debut-solo-album-release-date-1236413508"],
+["Sina", "Zhou Shen releases \"Edge of the Knife,\" the second single from his album SHEN", "https://www.sina.cn/news/detail/5380163659629557.html"],
+["Billboard", "Mariah Carey's \"All I Want for Christmas Is You\" logs a 25th week at No. 1 on the Hot 100", "https://www.billboard.com/lists/mariah-carey-hot-100-christmas-number-one-25-weeks/"],
 ["Sina", "Zhou Shen's all-English album SHEN is due in full on Dec 29", "https://cj.sina.com.cn/articles/view/7879776328/1d5abd84806802lrp2"],
 ["Spotify", "Michael Bublé is Spotify's most-streamed artist worldwide on Christmas Day", "https://olorisupergal.com/michael-buble-named-spotifys-most-streamed-artist-globally-on-christmas-day-2026/"],
 ["Apple Music", "Justice, John Summit and RÜFÜS DU SOL feature in Apple Music's NYE mixes", "https://www.cultr.com/news/justice-john-summit-rufus-du-sol-feature-in-apple-musics-nye-mixes/"],
-["Sina", "Zhou Shen's \"Enough\" hits No. 1 on iTunes in six regions", "https://www.sina.cn/news/detail/5379425845380887.html"],
-["Billboard", "Elton John and Wham! battle for the 2026 U.K. Christmas No. 1", "https://billboard.com/music/chart-beat/uk-christmas-number-one-2026-wham-elton-john-1236410964"],
+["Sina", "Zhou Shen's English album opens with two million-play songs and five iTunes No. 1s", "https://www.sina.cn/news/detail/5380493772064088.html"],
+["Billboard", "Olivia Rodrigo and Mariah Carey lead this week's Billboard chart highlights", "https://www.billboard.com/lists/olivia-rodrigo-mariah-carey-chart-highlights-dec-26-2026/"],
+["Sina", "Zhou Shen's upbeat \"Edge of the Knife\" credits Jason Evigan", "https://www.sina.cn/news/detail/5380469647741062.html"],
 ["Spotify", "Wham!'s \"Last Christmas\" is Spotify's most-streamed holiday song of 2026", "https://themusicuniverse.com/whams-last-christmas-named-spotifys-2026-top-streamed-holiday-song/"],
-["Sina", "Zhou Shen's New Year's Eve concert in Nanning adds new English songs to its setlist", "https://k.sina.com.cn/article_7879776328_1d5abd84806802m5o2.html"],
+["Sina", "Zhou Shen's \"Enough\" reaches No. 1 in 12 regions", "https://www.sina.cn/news/detail/5379244951602434.html"],
 ["Apple Music", "Apple Music releases its exclusive 2026 'Carols Covered' collection", "https://themusicuniverse.com/apple-music-releases-new-exclusive-2026-carols-covered-collection/"],
-["Billboard", "Billboard lists the albums with the most weeks at No. 1 in every year, 1963-2026", "https://www.billboard.com/music/chart-beat/albums-most-weeks-no-1-every-year-billboard-200-1236411003/"],
-["Sina", "Zhou Shen's \"Enough\" rises to No. 33 on the worldwide iTunes chart amid holiday hits", "https://www.sina.cn/news/detail/5379567037972749.html"],
+["Sina", "Zhou Shen's New Year's Eve concert in Nanning adds new English songs", "https://k.sina.com.cn/article_7879776328_1d5abd84806802m5od.html"],
+["Billboard", "JISOO announces the title and release date of her debut solo album", "https://billboard.com/music/pop/jisoo-blur-debut-solo-album-release-date-1236413508"],
+["Sina", "\"Enough\" draws 2.5 million plays in its first 12 hours", "https://www.sina.cn/news/detail/5379070910010241.html"],
 ["Spotify", "Spotify hit by its second December outage on Christmas Eve", "https://rollingout.com/2026/12/24/spotify-outage-christmas-eve-what-to-do/"],
-["Apple Music", "Apple Music Replay 2026 launches with a new all-time listening dashboard", "https://thesource.com/2026/12/01/apple-music-unveils-redesigned-replay-26-and-all-time-listening-dashboard/"],
 ["Sina", "\"Enough\" tops Tencent Music's UNI chart with a 96.57 score", "https://www.sina.cn/news/detail/5378948716300329.html"],
 ["Apple Music", "Olivia Dean is Apple Music's Artist of the Year for 2026", "https://www.apple.com/au/newsroom/2026/11/olivia-dean-is-apple-musics-artist-of-the-year-for-2026/"],
-["QQ Music", "Zhou Shen's \"Enough\" is streaming now on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"]];
+["QQ Music", "Zhou Shen's \"Enough\" is streaming now on QQ Music", "https://y.qq.com/n/ryqq_v2/songDetail/0049wyRF4YeWqz"],
+["Billboard", "Elton John and Wham! battle for the 2026 U.K. Christmas No. 1", "https://billboard.com/music/chart-beat/uk-christmas-number-one-2026-wham-elton-john-1236410964"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
