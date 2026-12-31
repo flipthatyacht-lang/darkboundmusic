@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 30, 2026</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Dec 31, 2026</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,28 +282,27 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Sina", "Zhou Shen's English album SHEN debuts at No. 1 on a world albums chart", "https://www.sina.cn/weibo/detail/5381750293529732.html"],
-["Billboard", "Bing Crosby, Mariah Carey and Lady Gaga lead this week's Billboard chart highlights", "https://www.billboard.com/lists/bing-crosby-mariah-carey-lady-gaga-chart-highlights-jan-2/"],
+const news=[["Sina", "Zhou Shen's all-English album SHEN tops iTunes charts in 23 regions", "https://3g.sina.com.cn/news/detail/5381797313250073.html"],
+["Billboard", "Olivia Rodrigo and Jamie Miller finish 2026 at No. 1 on Australia's ARIA charts", "https://www.billboard.com/music/chart-beat/olivia-rodrigo-finishes-chart-year-australia-no-1-1236414916/"],
+["Spotify", "A record 346 songs passed 1 billion Spotify streams in 2026", "https://ppc.land/a-record-346-songs-passed-1-billion-spotify-streams-in-2026/"],
+["Sina", "SHEN hits No. 1 on iTunes hours after release, passing Doja Cat", "https://www.sina.cn/news/detail/5381851134821956.html"],
+["Apple Music", "Apple Music rings in 2027 with a Soulection New Year's Eve livestream", "https://www.thehypemagazine.com/2026/12/30/apple-music-rings-in-2027-with-soulection-new-years-eve/"],
+["Billboard", "\"Avengers: Doomsday\" sends Madvillain's \"All Caps\" onto the Billboard charts", "https://billboard.com/music/chart-beat/madvillian-mf-doom-all-caps-chart-debut-avengers-doomsday-1236414958"],
+["The Paper", "Zhou Shen set to perform at four New Year's Eve galas, including CCTV's", "https://www.thepaper.cn/newsDetail_forward_34818280"],
+["Spotify", "Taylor Swift's \"Patient Zero\" passes 200 million Spotify streams", "https://www.ibtimes.co.uk/taylor-swift-patient-zero-200-million-spotify-streams-1841447"],
+["Apple Music", "Apple Music Club streams 12 free DJ mixes for New Year's Eve", "https://www.iphoneincanada.ca/2026/12/28/apple-music-club-streaming-12-free-dj-mixes-for-new-years-eve/"],
+["Sina", "Zhou Shen spotted at the taping of CCTV's 2027 New Year's Eve gala", "https://www.sina.cn/weibo/detail/5381841458563239.html"],
+["Billboard", "Billboard looks back at the biggest music business stories of 2026", "https://www.billboard.com/pro/biggest-music-business-stories-2026-labels-ai-streaming/"],
 ["Spotify", "Olivia Rodrigo's Christmas song sets a Spotify record on Christmas Eve", "https://dailytimes.com.pk/1601817/olivia-rodrigos-christmas-song-sets-new-spotify-record/"],
-["Sina", "SHEN is out worldwide and tops album charts in several countries", "https://k.sina.cn/article_7879776328_1d5abd84806802mdwz.html"],
-["Apple Music", "Apple Music Club airs 12 free DJ mixes on New Year's Eve", "https://9to5mac.com/2026/12/27/apple-music-club-free-new-years-eve-dj-mixes/"],
-["Billboard", "Billboard will update its chart methodology in 2027 after a revenue review", "https://www.billboard.com/pro/billboard-update-chart-methodology-2027-revenue-review/"],
-["Sina", "Zhou Shen's SHEN arrives with six songs in six different styles", "https://www.sina.cn/news/detail/5381616756589795.html"],
-["Spotify", "Wham! tops Spotify's global Christmas Eve chart as Brenda Lee takes No. 1 in the US", "https://www.ibtimes.co.uk/wham-end-mariah-carey-christmas-eve-streak-1841062"],
-["PR Newswire", "Zhou Shen releases debut all-English album SHEN with six international producers", "https://www.newswire.ca/news-releases/zhou-shen-releases-debut-all-english-album-shen-worldwide-embarking-on-a-new-musical-exploration-with-six-international-producers-872620580.html"],
-["Apple Music", "Olivia Dean and Ella Langley lead Apple Music Replay '26", "https://t2online.in/music/western/olivia-dean-is-artiste-of-the-year-as-ella-langley-tops-apple-music/2009538"],
-["Billboard", "Christmas music tops the Hot 100 and Billboard 200 at the same time", "https://www.billboard.com/music/chart-beat/christmas-music-tops-hot-100-billboard-200-simultaneously-1236414039/"],
-["Sina", "Six Grammy-credited producers worked on Zhou Shen's English album SHEN", "https://www.sina.cn/news/detail/5381275289912454.html"],
-["Spotify", "Michael Bublé is Spotify's most-streamed artist worldwide on Christmas Day", "https://olorisupergal.com/michael-buble-named-spotifys-most-streamed-artist-globally-on-christmas-day-2026/"],
-["Weibo", "Meet the six international producers behind Zhou Shen's SHEN", "https://weibo.com/2/detail/comos:nkftcmx5100977"],
-["Apple Music", "Apple Music sets a New Year's Eve livestream with Soulection", "https://www.thehypemagazine.com/2026/12/16/apple-music-sets-new-years-eve-livestream-with-soulection/"],
-["Variety", "Mariah Carey leads a record 49 holiday songs in the Hot 100's top 50", "https://variety.com/2026/music/news/mariah-carey-record-billboard-hot-100-holiday-songs-1236985211/"],
-["Sina", "Zhou Shen's \"Enough\" reaches No. 1 in nine markets, from China to the West", "https://3g.sina.com.cn/news/detail/5379332136240499.html"],
-["Spotify", "Wham!'s \"Last Christmas\" is Spotify's most-streamed holiday song of 2026", "https://themusicuniverse.com/whams-last-christmas-named-spotifys-2026-top-streamed-holiday-song/"],
-["Sina", "Zhou Shen's global chart report counts six firsts for \"Enough\"", "https://www.sina.cn/news/detail/5379383814785653.html"],
+["Sina", "Zhou Shen's \"Edge of the Knife\" tops iTunes in five regions and enters the US top 50", "https://www.sina.cn/news/detail/5380479337370518.html"],
 ["Apple Music", "Apple Music's free tier gets a New Year's boost for NYE parties", "https://www.techradar.com/audio/apple-music/apple-musics-free-tier-is-getting-a-new-years-boost-thatll-make-it-a-must-use-for-your-nye-parties-as-you-welcome-in-2027"],
-["Sina", "Zhou Shen's New Year's Eve concert in Nanning adds new English songs", "https://k.sina.com.cn/article_7879776328_1d5abd84806802m5od.html"],
-["Billboard", "Brenda Lee's \"Rockin' Around the Christmas Tree\" climbs to No. 3 on the Hot 100", "https://www.aceshowbiz.com/news/view/00264347.html"]];
+["Billboard", "Noah Kahan tops Billboard's 2026 year-end rock and alternative charts", "https://www.billboard.com/lists/noah-kahan-year-end-2026-rock-alternative-charts/"],
+["QQ Music", "Zhou Shen's full album SHEN is now streaming on QQ Music", "https://y.qq.com/n/ryqq_v2/albumDetail/004cbkZ94Dt0hS"],
+["Spotify", "Wham!'s \"Last Christmas\" is Spotify's most-streamed holiday song of 2026", "https://themusicuniverse.com/whams-last-christmas-named-spotifys-2026-top-streamed-holiday-song/"],
+["Sina", "Zhou Shen says in an interview he once could see only the negative comments", "https://k.sina.com.cn/article_7879776328_1d5abd84806802mfqy.html"],
+["Billboard", "Christmas music tops the Hot 100 and Billboard 200 at the same time", "https://www.billboard.com/music/chart-beat/christmas-music-tops-hot-100-billboard-200-simultaneously-1236414039/"],
+["Weibo", "SHEN tops album charts in several countries after its worldwide release", "https://weibo.com/2/detail/comos:nkfvhma5615808"],
+["Billboard", "Taylor Swift is Billboard's top artist of 2026", "https://www.billboard.com/lists/taylor-swift-top-artist-2026/"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
