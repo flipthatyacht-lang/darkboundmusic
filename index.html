@@ -138,7 +138,7 @@ a{color:inherit}
 .handle{margin:14px 0 0;color:var(--mute);font-size:17px}
 .handle a{color:var(--gold2)}
 </style>
-<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Jan 1, 2027</span></div>
+<div class="tlabel" style="display:none"><span>Music news from Billboard, Spotify, Apple Music and China</span><span>Updated Jan 2, 2027</span></div>
 <div class="ticker" aria-label="Music news ticker"><div class="track" id="track"></div></div>
 <main class="hero">
 <h1 class="sr">Darkbound Music (Dark Bound Music): DJ Darkbound, platinum producer and A&amp;R. Latest hit: "Enough" by Charlie Zhou Shen (周深), from the album SHEN, produced by Cirkut</h1>
@@ -282,27 +282,26 @@ footer a{color:var(--gold2)}
 
 <script>
 {
-const news=[["Sina", "Zhou Shen sings 11 songs on New Year's Eve, from a dialect medley to 'Enough'", "https://www.sina.cn/news/detail/5382223582990851.html"],
-["Billboard", "Billboard Hot 100 top 10 countdown for the Jan. 2, 2027 chart", "https://www.billboard.com/video/billboard-hot-100-top-10-countdown-january-2-2027/"],
-["Spotify", "Spotify editors say 2026 belonged to niche scenes, not one shared mainstream", "https://ppc.land/spotifys-editors-say-2026-belonged-to-niches-not-one-shared-mainstream/"],
-["Sina", "Zhou Shen plays five New Year's Eve shows in one night: 'I'm very happy'", "https://k.sina.cn/article_7879776356_1d5abd86406801c4na.html"],
-["Apple Music", "Apple Music rings in 2027 with a Soulection New Year's Eve special", "https://www.thehypemagazine.com/2026/12/30/apple-music-rings-in-2027-with-soulection-new-years-eve/"],
-["Sina", "Zhou Shen's SHEN tops the iTunes worldwide album chart with 13,183 points", "https://www.sina.cn/news/detail/5381796348299231.html"],
-["Billboard", "Riley Green looks back on an 'epic' 2026 before his Rockin' Eve set", "https://www.billboard.com/music/country/riley-green-new-years-eve-1236414227/"],
-["Digital Music News", "Analysis: how Spotify's U.S. market share stacks up against Apple Music", "https://digitalmusicnews.com/2026/12/30/spotify-market-share-competition-analysis"],
-["Weibo", "Zhou Shen's first all-English album SHEN is out, with six songs in varied styles", "https://weibo.com/2/detail/5381258020653199"],
-["Showbiz411", "AI-made songs took 20 spots in iTunes' top 100 at the end of 2026", "https://showbiz411.com/2026/12/31/itunes-2026-embarrassing-year-ends-with-20-ai-non-human-songs-in-top-100-one-fifth-of-the-chart-made-by-computers"],
-["Sina", "SHEN overtakes Doja Cat for No. 1 on iTunes hours after release", "https://www.sina.cn/news/detail/5381851134821956.html"],
-["Billboard", "Smashing Pumpkins join Dick Clark's New Year's Rockin' Eve lineup", "https://www.billboard.com/culture/tv-film/smashing-pumpkins-join-dick-clarks-new-years-rockin-eve-1236411085/"],
-["Digital Trends", "Spotify's biggest AI artists lose two-thirds of their listeners in six months", "https://digitaltrends.com/home-theater/novelty-fades-as-spotifys-biggest-ai-artists-lose-two-thirds-of-their-listeners-over-six-months"],
-["Sina", "SHEN tracklist includes Enough, Edge of the Knife, Dumb and Headlights", "https://k.sina.com.cn/article_7879923021_1d5ae154d06801sa2o.html"],
-["Noise11", "Christmas albums crowd the Billboard 200 top 10 over the holidays", "https://www.noise11.com/news/billboard-christmas-streaming-chart-20261231"],
-["Manila Times", "Zhou Shen releases SHEN worldwide, made with six international producers", "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/zhou-shen-releases-debut-all-english-album-shen-worldwide-embarking-on-a-new-musical-exploration-with-six-international-producers/2498489"],
-["AppleMagazine", "Apple Music Club streams 12 New Year's Eve DJ mixes free for 24 hours", "https://applemagazine.com/apple-music-club-new-years-eve/"],
-["Billboard", "bbno$ launches petition to label and filter AI music on streaming services", "https://ca.billboard.com/music/music-news/bbno-ai-petition-streaming"],
-["Sina", "SHEN's production team posts congratulations after its global No. 1", "https://www.sina.cn/news/detail/5381772657559061.html"],
-["Respect My Region", "Madvillain's ALL CAPS debuts at No. 18 on the Billboard 200, 22 years on", "https://respectmyregion.com/madvillain-all-caps-billboard-debut"],
-["Sina", "Zhou Shen debuts a live sing-and-dance 'Enough' on Beijing TV's countdown", "https://ent.sina.cn/2026-12-25/detail-inkfircm7090958.d.html"]];
+const news=[["Sina", "Zhou Shen's Nanning concert sets a Guinness record with a 7,339 m² sky screen", "https://www.sina.cn/news/detail/5382831087550542.html"],
+["Billboard", "Taylor Swift makes a surprise New Year's Rockin' Eve appearance to ring in 2027", "https://www.billboard.com/music/music-news/taylor-swift-surprise-appearance-new-years-rockin-eve-2027-1236415901/"],
+["Digg", "Spotify reportedly targets a first-quarter 2027 launch for AI covers and remixes", "https://digg.com/tech/07ktyqbo"],
+["Sina", "Zhou Shen's SHEN repeats at No. 1 on the worldwide album chart", "https://www.sina.cn/news/detail/5382098429937534.html"],
+["AppleInsider", "Possible Apple Music app revamp puts AI suggestions front and center", "https://appleinsider.com/articles/27/01/01/possible-apple-music-app-revamp-puts-ai-suggestions-front-and-center"],
+["Billboard", "Billboard to update its chart methodology in 2027 after annual revenue review", "https://www.billboard.com/pro/billboard-update-chart-methodology-2027-revenue-review/"],
+["Sina", "SHEN reaches No. 1 on iTunes in 23 regions", "https://www.sina.cn/news/detail/5381797313250073.html"],
+["TheStreet", "Why Jan. 1 is a problem for Spotify and YouTube", "https://www.thestreet.com/entertainment/spotify-and-youtube-have-a-jan-1-problem"],
+["EDMTunes", "Apple Music's NYE 2027 livestream taps Soulection and Richie Hawtin", "https://www.edmtunes.com/2026/12/31/apple-music-soulection-nye-2027/"],
+["Sina", "Zhou Shen sings hometown dialects in a white suit at CCTV's New Year gala", "https://www.sina.cn/news/detail/5382247248823111.html"],
+["Billboard", "YouTube streaming data will return to the Billboard charts", "https://www.billboard.com/pro/youtube-streaming-data-return-billboard-charts/"],
+["allkpop", "aespa close 2026 with an eighth million seller and their biggest Spotify debut", "https://www.allkpop.com/article/2026/12/aespa-close-2026-with-eighth-million-seller-and-highest-spotify-debut-of-their-career"],
+["Sina", "Four galas, song after song: Zhou Shen's New Year's Eve marathon", "https://www.sina.cn/news/detail/5382229113178380.html"],
+["Billboard", "Chappell Roan looks back on the 'worst year of my life' and gives an album update", "https://www.billboard.com/music/music-news/chappell-roan-new-album-update-new-years-letter-1236415810/"],
+["Sina", "SHEN puts Zhou Shen's voice at the center of an international production team", "https://www.sina.cn/news/detail/5381589823654428.html"],
+["Laten", "Apple Music drops 12 new DJ mixes for New Year's Eve", "https://latenmusic.com/news/apple-music-12-new-dj-mixes-new-years-eve-new-edm-music-today/"],
+["Sina", "Zhou Shen's 'Edge of the Knife' tops iTunes in five regions, enters US top 50", "https://www.sina.cn/news/detail/5380479337370518.html"],
+["Billboard", "Bing Crosby hits No. 1 on the Billboard 200 for the first time since 1958", "https://www.billboard.com/lists/bing-crosby-first-number-one-album-since-1958-billboard-200/"],
+["Sina", "SHEN sweeps China's charts and tops iTunes worldwide", "https://www.sina.cn/news/detail/5381865940190113.html"],
+["Billboard", "27 No. 27 Hot 100 hits for '27, from Dolly Parton to Beyoncé", "https://www.billboard.com/lists/27-number-27-billboard-hot-100-chart-hits-2027/"]];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=news.map(([src,t,u],i)=>`<a href="${esc(u)}"${i>=0?'':''}><b>${src}</b> ${esc(t)}</a><em aria-hidden="true">\u25c6</em>`).join('');
 document.getElementById('track').innerHTML=row+'<span class="dup" aria-hidden="true">'+row.replace(/<a /g,'<a tabindex="-1" ')+'</span>';
